@@ -330,18 +330,9 @@ h1, h2, h3 {
 	font-feature-settings: "liga" 1, "kern" 1;
 }
 
-/* Cabecalho de seccao da colecao */
-.colecao-header {
-	margin: 2em 0 1em 0;
-	padding-bottom: 0.5em;
-	border-bottom: 2px solid #1e3a6e;
-}
-
-.colecao-header h2 {
-	font-size: 1.5em;
-	color: #1e3a6e;
-	font-style: italic;
-	margin: 0;
+/* Espaco acima dos separadores de seccao na colecao */
+.colecao-separador {
+	margin-top: 2em;
 }
 
 

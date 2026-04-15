@@ -3,8 +3,7 @@
 	Dopetrope by HTML5 UP -- adaptado para AC Camisolas
 	Esta pagina usa o layout "right-sidebar" do template:
 	- col-8: coluna principal (grelha de produtos) -- 8/12 da largura
-	- col-4: coluna lateral direita (filtros) -- 4/12 da largura
-	O sistema de colunas do template e baseado em Flexbox (12 colunas).
+	- col-4: coluna lateral direita (sidebar) -- 4/12 da largura
 -->
 <html>
 	<head>
@@ -13,21 +12,14 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<link rel="stylesheet" href="assets/css/custom.css" />
-		<!-- Google Fonts: Cormorant Garamond (titulos) + Josefin Sans (texto/menus) -->
 		<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Josefin+Sans:wght@300;400;600;700&display=swap" rel="stylesheet" />
 	</head>
-	<!-- class="right-sidebar" activa o layout de 2 colunas no CSS do template -->
 	<body class="right-sidebar is-preload">
 		<div id="page-wrapper">
 
-			<!-- ============================================================
-			     HEADER
-			     ============================================================ -->
+			<!-- HEADER -->
 			<section id="header">
-
 				<h1><a href="index.html">AC Camisolas</a></h1>
-
-				<!-- class="current" marca a pagina ativa no menu -->
 				<nav id="nav">
 					<ul>
 						<li><a href="index.html">Home</a></li>
@@ -36,177 +28,77 @@
 						<li><a href="contactos.html">Contactos</a></li>
 					</ul>
 				</nav>
-
 			</section>
 
-			<!-- ============================================================
-			     MAIN -- layout de 2 colunas (col-8 + col-4)
-			     col-8: produtos | col-4: sidebar de filtros
-			     ============================================================ -->
+			<!-- MAIN -->
 			<section id="main">
 				<div class="container">
 					<div class="row">
 
-						<!-- ====================================================
-						     COLUNA PRINCIPAL: grelha de produtos (8/12)
-						     ==================================================== -->
+						<!-- Coluna principal: produtos (8/12) -->
 						<div class="col-8 col-12-medium">
 
-							<!-- Separador Outono/Inverno -->
-							<div class="colecao-header">
-								<h2>Colecao Outono/Inverno</h2>
-							</div>
-
-							<!-- col-6 = 2 colunas dentro da area de 8/12 -->
-							<div class="row">
-
-								<!-- ============================================================
-								     PRODUTO 1: Camisola ML s/ Capuz
-								     SELETOR DE COR: radio button hack CSS-only
-
-								     Como funciona?
-								     1. Radio inputs invisiveis controlam qual cor esta ativa
-								     2. Tres imagens sobrepostas (position:absolute)
-								     3. CSS usa "~" (sibling combinator) para mostrar/esconder
-
-								     Ao clicar na bolinha verde:
-								       - #p1-verde fica checked
-								       - CSS: #p1-verde:checked ~ .produto-slider .img-verde { opacity:1 }
-								       - A imagem verde fica visivel, as outras ficam opacity:0
-								     ============================================================ -->
-								<div class="col-6 col-12-small">
-									<section class="box">
-
-										<!-- PASSO 1: Radio inputs invisiveis (display:none no CSS) -->
-										<!-- name="cor-p1" agrupa os 3 -- so um pode ser checked de cada vez -->
-										<input type="radio" name="cor-p1" id="p1-azul" class="cor-r" checked>
-										<input type="radio" name="cor-p1" id="p1-verde" class="cor-r">
-										<input type="radio" name="cor-p1" id="p1-rosa"  class="cor-r">
-
-										<!-- PASSO 2: .produto-slider e o wrapper que posiciona
-										     a imagem no topo do card (margem negativa = "bleed") -->
-										<div class="produto-slider">
-
-											<!-- .img-wrapper: area quadrada onde as imagens se sobrepoem -->
-											<div class="img-wrapper">
-												<!-- As 3 imagens ficam todas no mesmo lugar (position:absolute) -->
-												<!-- O CSS controla qual tem opacity:1 (visivel) vs opacity:0 -->
-												<img class="img-azul" src="images/imag_finais/camisola-c_azul.png"  alt="Camisola ML s/ Capuz Azul" />
-												<img class="img-verde" src="images/imag_finais/camisola-c_verde.png" alt="Camisola ML s/ Capuz Verde" />
-												<img class="img-rosa"  src="images/imag_finais/camisola-c_rosa.png"  alt="Camisola ML s/ Capuz Rosa" />
-											</div>
-
-											<!-- PASSO 3: Bolinhas clicaveis -->
-											<!-- label for="p1-verde" = clicar nesta bolinha = clicar no radio id="p1-verde" -->
-											<div class="cor-dots">
-												<label for="p1-azul" class="cor-dot cdot-azul" title="Azul Marinho"></label>
-												<label for="p1-verde" class="cor-dot cdot-verde" title="Verde"></label>
-												<label for="p1-rosa"  class="cor-dot cdot-rosa"  title="Rosa"></label>
-											</div>
-
-										</div>
-
-										<header>
-											<h3>Camisola ML s/ Capuz</h3>
-											<span class="preco">27.99 EUR</span>
-										</header>
-										<p>Tecido branco, 100% algodao. Logo em Azul, Verde e Rosa. Tamanhos S-XXL.</p>
-										<footer>
-											<ul class="actions">
-												<li><a href="contactos.html" class="button alt">Encomendar</a></li>
-											</ul>
-										</footer>
-
-									</section>
-								</div>
-
-								<!-- PRODUTO 2: Camisola ML c/ Capuz -->
-								<div class="col-6 col-12-small">
-									<section class="box">
-										<input type="radio" name="cor-p2" id="p2-azul" class="cor-r" checked>
-										<input type="radio" name="cor-p2" id="p2-verde" class="cor-r">
-										<input type="radio" name="cor-p2" id="p2-rosa"  class="cor-r">
-										<div class="produto-slider">
-											<div class="img-wrapper">
-												<img class="img-azul" src="images/imag_finais/camisala_azul.png"  alt="Camisola ML c/ Capuz Azul" />
-												<img class="img-verde" src="images/imag_finais/camisala_verde.png" alt="Camisola ML c/ Capuz Verde" />
-												<img class="img-rosa"  src="images/imag_finais/camisala_rosa.png"  alt="Camisola ML c/ Capuz Rosa" />
-											</div>
-											<div class="cor-dots">
-												<label for="p2-azul" class="cor-dot cdot-azul" title="Azul Marinho"></label>
-												<label for="p2-verde" class="cor-dot cdot-verde" title="Verde"></label>
-												<label for="p2-rosa"  class="cor-dot cdot-rosa"  title="Rosa"></label>
-											</div>
-										</div>
-										<header>
-											<h3>Camisola ML c/ Capuz</h3>
-											<span class="preco">34.99 EUR</span>
-										</header>
-										<p>Tecido branco, capuz duplo premium. Logo em Azul, Verde e Rosa.</p>
-										<footer><ul class="actions"><li><a href="contactos.html" class="button alt">Encomendar</a></li></ul></footer>
-									</section>
-								</div>
-
-								<!-- PRODUTO 3: Calcas Fato de Treino -->
-								<div class="col-6 col-12-small">
-									<section class="box">
-										<input type="radio" name="cor-p3" id="p3-azul" class="cor-r" checked>
-										<input type="radio" name="cor-p3" id="p3-verde" class="cor-r">
-										<input type="radio" name="cor-p3" id="p3-rosa"  class="cor-r">
-										<div class="produto-slider">
-											<div class="img-wrapper">
-												<img class="img-azul" src="images/imag_finais/calsas_azul.png"  alt="Calcas Fato de Treino Azul" />
-												<img class="img-verde" src="images/imag_finais/calsas_verde.png" alt="Calcas Fato de Treino Verde" />
-												<img class="img-rosa"  src="images/imag_finais/calsas_rosa.png"  alt="Calcas Fato de Treino Rosa" />
-											</div>
-											<div class="cor-dots">
-												<label for="p3-azul" class="cor-dot cdot-azul" title="Azul Marinho"></label>
-												<label for="p3-verde" class="cor-dot cdot-verde" title="Verde"></label>
-												<label for="p3-rosa"  class="cor-dot cdot-rosa"  title="Rosa"></label>
-											</div>
-										</div>
-										<header>
-											<h3>Calcas Fato de Treino</h3>
-											<span class="preco">32.99 EUR</span>
-										</header>
-										<p>Tecido branco, elastico confortavel. Logo em Azul, Verde e Rosa.</p>
-										<footer><ul class="actions"><li><a href="contactos.html" class="button alt">Encomendar</a></li></ul></footer>
-									</section>
-								</div>
-
-							</div><!-- fim row OI -->
-
-							<!-- Separador Primavera/Verao -->
-							<header class="major" style="margin-top: 2em;">
-								<h2>Primavera / Verao -- Nova Colecao</h2>
+							<!-- ============================================================
+							     PRIMAVERA / VERAO
+							     5 produtos: Camisola Masc. MC, Camisola Fem. MC,
+							     Tote Bag, Bone, Calcoes
+							     ============================================================ -->
+							<header class="major">
+								<h2>Primavera / Verao</h2>
 							</header>
 
 							<div class="row">
 
-								<!-- PRODUTO 4: Camisola Masculina MC -->
+								<!-- ============================================================
+								     PRODUTO 4: Camisola Masculina MC
+								     SELETOR DE COR: radio button hack CSS-only
+
+								     Como funciona?
+								     1. Radio inputs invisiveis controlam qual cor esta ativa
+								     2. Tres imagens ficam sobrepostas (position:absolute)
+								     3. Clicar na bolinha = clicar no radio via <label for="">
+								     4. CSS usa "~" para mostrar/esconder a imagem certa
+
+								     Ao clicar na bolinha verde:
+								       - #p4-verde fica "checked"
+								       - CSS: #p4-verde:checked ~ .produto-slider .img-verde { opacity:1 }
+								       - a imagem verde fica visivel, as outras ficam opacity:0
+								     ============================================================ -->
 								<div class="col-6 col-12-small">
 									<section class="box">
+
+										<!-- PASSO 1: Radio inputs invisiveis -->
+										<!-- name="cor-p4" agrupa os 3: so um pode estar ativo de cada vez -->
 										<input type="radio" name="cor-p4" id="p4-azul" class="cor-r" checked>
 										<input type="radio" name="cor-p4" id="p4-verde" class="cor-r">
 										<input type="radio" name="cor-p4" id="p4-rosa"  class="cor-r">
+
+										<!-- PASSO 2: Wrapper + 3 imagens sobrepostas -->
 										<div class="produto-slider">
 											<div class="img-wrapper">
 												<img class="img-azul" src="images/imag_finais/tshirt_azul.png"  alt="Camisola Masculina MC Azul" />
 												<img class="img-verde" src="images/imag_finais/tshirt_verde.png" alt="Camisola Masculina MC Verde" />
 												<img class="img-rosa"  src="images/imag_finais/tshirt_rosa.png"  alt="Camisola Masculina MC Rosa" />
 											</div>
+											<!-- PASSO 3: Bolinhas clicaveis (labels ligadas aos radios) -->
 											<div class="cor-dots">
 												<label for="p4-azul" class="cor-dot cdot-azul" title="Azul Marinho"></label>
 												<label for="p4-verde" class="cor-dot cdot-verde" title="Verde"></label>
 												<label for="p4-rosa"  class="cor-dot cdot-rosa"  title="Rosa"></label>
 											</div>
 										</div>
+
 										<header>
 											<h3>Camisola Masc. MC</h3>
 											<span class="preco">22.99 EUR</span>
 										</header>
-										<p>Tecido branco, corte regular. Logo em Azul, Verde e Rosa.</p>
-										<footer><ul class="actions"><li><a href="contactos.html" class="button alt">Encomendar</a></li></ul></footer>
+										<p>Tecido branco, corte regular. Logo em Azul, Verde e Rosa. Tamanhos S-XXL.</p>
+										<footer>
+											<ul class="actions">
+												<li><a href="contactos.html" class="button alt">Encomendar</a></li>
+											</ul>
+										</footer>
+
 									</section>
 								</div>
 
@@ -232,7 +124,7 @@
 											<h3>Camisola Fem. MC</h3>
 											<span class="preco">22.99 EUR</span>
 										</header>
-										<p>Tecido branco, corte slim. Logo em Azul, Verde e Rosa.</p>
+										<p>Tecido branco, corte slim. Logo em Azul, Verde e Rosa. Tamanhos XS-XL.</p>
 										<footer><ul class="actions"><li><a href="contactos.html" class="button alt">Encomendar</a></li></ul></footer>
 									</section>
 								</div>
@@ -320,32 +212,111 @@
 
 							</div><!-- fim row PV -->
 
+							<!-- ============================================================
+							     OUTONO / INVERNO
+							     3 produtos: Camisola ML s/ Capuz, Camisola ML c/ Capuz,
+							     Calcas Fato de Treino
+							     ============================================================ -->
+							<header class="major colecao-separador">
+								<h2>Outono / Inverno</h2>
+							</header>
+
+							<div class="row">
+
+								<!-- PRODUTO 1: Camisola ML s/ Capuz -->
+								<div class="col-6 col-12-small">
+									<section class="box">
+										<input type="radio" name="cor-p1" id="p1-azul" class="cor-r" checked>
+										<input type="radio" name="cor-p1" id="p1-verde" class="cor-r">
+										<input type="radio" name="cor-p1" id="p1-rosa"  class="cor-r">
+										<div class="produto-slider">
+											<div class="img-wrapper">
+												<img class="img-azul" src="images/imag_finais/camisola-c_azul.png"  alt="Camisola ML s/ Capuz Azul" />
+												<img class="img-verde" src="images/imag_finais/camisola-c_verde.png" alt="Camisola ML s/ Capuz Verde" />
+												<img class="img-rosa"  src="images/imag_finais/camisola-c_rosa.png"  alt="Camisola ML s/ Capuz Rosa" />
+											</div>
+											<div class="cor-dots">
+												<label for="p1-azul" class="cor-dot cdot-azul" title="Azul Marinho"></label>
+												<label for="p1-verde" class="cor-dot cdot-verde" title="Verde"></label>
+												<label for="p1-rosa"  class="cor-dot cdot-rosa"  title="Rosa"></label>
+											</div>
+										</div>
+										<header>
+											<h3>Camisola ML s/ Capuz</h3>
+											<span class="preco">27.99 EUR</span>
+										</header>
+										<p>Tecido branco, 100% algodao. Logo em Azul, Verde e Rosa. Tamanhos S-XXL.</p>
+										<footer><ul class="actions"><li><a href="contactos.html" class="button alt">Encomendar</a></li></ul></footer>
+									</section>
+								</div>
+
+								<!-- PRODUTO 2: Camisola ML c/ Capuz -->
+								<div class="col-6 col-12-small">
+									<section class="box">
+										<input type="radio" name="cor-p2" id="p2-azul" class="cor-r" checked>
+										<input type="radio" name="cor-p2" id="p2-verde" class="cor-r">
+										<input type="radio" name="cor-p2" id="p2-rosa"  class="cor-r">
+										<div class="produto-slider">
+											<div class="img-wrapper">
+												<img class="img-azul" src="images/imag_finais/camisala_azul.png"  alt="Camisola ML c/ Capuz Azul" />
+												<img class="img-verde" src="images/imag_finais/camisala_verde.png" alt="Camisola ML c/ Capuz Verde" />
+												<img class="img-rosa"  src="images/imag_finais/camisala_rosa.png"  alt="Camisola ML c/ Capuz Rosa" />
+											</div>
+											<div class="cor-dots">
+												<label for="p2-azul" class="cor-dot cdot-azul" title="Azul Marinho"></label>
+												<label for="p2-verde" class="cor-dot cdot-verde" title="Verde"></label>
+												<label for="p2-rosa"  class="cor-dot cdot-rosa"  title="Rosa"></label>
+											</div>
+										</div>
+										<header>
+											<h3>Camisola ML c/ Capuz</h3>
+											<span class="preco">34.99 EUR</span>
+										</header>
+										<p>Tecido branco, capuz duplo premium. Logo em Azul, Verde e Rosa.</p>
+										<footer><ul class="actions"><li><a href="contactos.html" class="button alt">Encomendar</a></li></ul></footer>
+									</section>
+								</div>
+
+								<!-- PRODUTO 3: Calcas Fato de Treino -->
+								<div class="col-6 col-12-small">
+									<section class="box">
+										<input type="radio" name="cor-p3" id="p3-azul" class="cor-r" checked>
+										<input type="radio" name="cor-p3" id="p3-verde" class="cor-r">
+										<input type="radio" name="cor-p3" id="p3-rosa"  class="cor-r">
+										<div class="produto-slider">
+											<div class="img-wrapper">
+												<img class="img-azul" src="images/imag_finais/calsas_azul.png"  alt="Calcas Fato de Treino Azul" />
+												<img class="img-verde" src="images/imag_finais/calsas_verde.png" alt="Calcas Fato de Treino Verde" />
+												<img class="img-rosa"  src="images/imag_finais/calsas_rosa.png"  alt="Calcas Fato de Treino Rosa" />
+											</div>
+											<div class="cor-dots">
+												<label for="p3-azul" class="cor-dot cdot-azul" title="Azul Marinho"></label>
+												<label for="p3-verde" class="cor-dot cdot-verde" title="Verde"></label>
+												<label for="p3-rosa"  class="cor-dot cdot-rosa"  title="Rosa"></label>
+											</div>
+										</div>
+										<header>
+											<h3>Calcas Fato de Treino</h3>
+											<span class="preco">32.99 EUR</span>
+										</header>
+										<p>Tecido branco, elastico confortavel. Logo em Azul, Verde e Rosa.</p>
+										<footer><ul class="actions"><li><a href="contactos.html" class="button alt">Encomendar</a></li></ul></footer>
+									</section>
+								</div>
+
+							</div><!-- fim row OI -->
+
 						</div><!-- fim col-8 -->
 
-						<!-- ====================================================
-						     COLUNA LATERAL: sidebar (4/12)
-						     Accordion HTML5 nativo com <details>/<summary>
-						     Sem JavaScript — o browser faz tudo.
-						     ==================================================== -->
+						<!-- Sidebar (4/12) -->
 						<div class="col-4 col-12-medium">
 							<div class="filtros-sidebar">
 
 								<h3 class="filtros-titulo">Colecao</h3>
 
-								<!-- <details open> = comeca expandido -->
-								<!-- Clicar no <summary> expande/colapsa -->
+								<!-- PV primeiro: mais pecas, mais atual -->
 								<details class="filter-group" open>
-									<summary class="filter-title">Outono/Inverno</summary>
-									<ul class="filter-list">
-										<li>Camisola ML s/ Capuz</li>
-										<li>Camisola ML c/ Capuz</li>
-										<li>Calcas Fato de Treino</li>
-									</ul>
-								</details>
-
-								<!-- Sem o atributo "open" = comeca colapsado -->
-								<details class="filter-group">
-									<summary class="filter-title">Primavera/Verao</summary>
+									<summary class="filter-title">Primavera / Verao</summary>
 									<ul class="filter-list">
 										<li>Camisola Masc. MC</li>
 										<li>Camisola Fem. MC</li>
@@ -355,16 +326,23 @@
 									</ul>
 								</details>
 
-							</div>
-						</div><!-- fim col-4 -->
+								<details class="filter-group">
+									<summary class="filter-title">Outono / Inverno</summary>
+									<ul class="filter-list">
+										<li>Camisola ML s/ Capuz</li>
+										<li>Camisola ML c/ Capuz</li>
+										<li>Calcas Fato de Treino</li>
+									</ul>
+								</details>
 
-					</div><!-- fim .row -->
-				</div><!-- fim .container -->
+							</div>
+						</div>
+
+					</div>
+				</div>
 			</section>
 
-			<!-- ============================================================
-			     FOOTER -- igual em todas as paginas do site
-			     ============================================================ -->
+			<!-- FOOTER -->
 			<section id="footer">
 				<div class="container">
 					<div class="row">
@@ -413,9 +391,8 @@
 				</div>
 			</section>
 
-		</div><!-- fim page-wrapper -->
+		</div>
 
-		<!-- Scripts do template -- nao modificar -->
 		<script src="assets/js/jquery.min.js"></script>
 		<script src="assets/js/jquery.dropotron.min.js"></script>
 		<script src="assets/js/browser.min.js"></script>

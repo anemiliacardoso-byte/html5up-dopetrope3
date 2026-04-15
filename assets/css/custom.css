@@ -11,11 +11,20 @@
  *  Para perceber o que foi alterado, basta ler ESTE ficheiro.
  *
  *  Ordem das seccoes:
- *  1. TIPOGRAFIA   — fontes Google Fonts nos headings
- *  2. CORES        — paleta personalizada (navy, creme, dourado)
- *  3. COMPONENTES  — cards de produto, preco, hover, botoes
- *  4. SIDEBAR      — estilo da barra lateral e accordion
- *  5. COLECAO      — seletor de cor e filtros (tecnica avancada CSS)
+ *  1. TIPOGRAFIA   — fontes Google Fonts (body + headings)
+ *  2. LINKS        — cor dos hiperligacoes (navy em vez de vermelho)
+ *  3. HEADER       — cabecalho branco com borda navy
+ *  4. NAV          — menu: cor ativa navy, hover bege
+ *  5. BANNER       — hero escuro com subtitulo dourado
+ *  6. BOTOES       — botoes navy (solid e alternativo escuro)
+ *  7. MAIN         — fundo creme, cabecalhos de seccao
+ *  8. FOOTER       — rodape azul escuro
+ *  9. TIPOGRAFIA VISUAL — estilos de titulos, preco, caixas
+ * 10. HOVER         — efeito nos cards de produto (requisito)
+ * 11. PRODUTO SLIDER — seletor de cor CSS-only (radio hack)
+ * 12. FILTROS       — filtragem CSS-only por categoria
+ * 13. SIDEBAR       — accordion filter-group / filter-title
+ * 14. VISTA (p1)    — galeria de 3 vistas do produto 1
  *
  * =============================================================
  */
@@ -23,444 +32,854 @@
 
 /* =============================================================
    1. TIPOGRAFIA
-   Aplicamos a fonte Cormorant Garamond nos titulos (h1, h2, h3)
-   e mantemos a Josefin Sans no corpo de texto para contraste.
+   O template original usa "Source Sans Pro" em tudo.
+   Nos substituimos por:
+   - Cormorant Garamond: fonte serif elegante para titulos (h1-h6)
+   - Josefin Sans: fonte geometrica para corpo de texto e menus
    As fontes sao importadas via Google Fonts no <head> do HTML.
    ============================================================= */
 
 /* Todos os titulos usam Cormorant Garamond */
-/* O "!important" garante que a nossa fonte tem prioridade sobre o template */
 h1, h2, h3, h4, h5, h6 {
 	font-family: 'Cormorant Garamond', Georgia, serif;
-	/* Georgia e a fonte de "fallback": se o Google Fonts falhar, usa Georgia */
-}
-
-/* Logo no header (o nome da marca no topo da pagina) */
-#header h1 a {
-	font-family: 'Cormorant Garamond', Georgia, serif;
-	font-weight: 700;  /* bold */
-	letter-spacing: 0.05em;  /* espacamento entre letras — ar mais elegante */
-}
-
-/* Menu de navegacao — usa Josefin Sans em maiusculas */
-#nav a {
-	font-family: 'Josefin Sans', sans-serif;
 	font-weight: 600;
-	letter-spacing: 0.08em;  /* mais espacamento nas maiusculas — mais legivel */
-	text-transform: uppercase;  /* TRANSFORMA EM MAIUSCULAS automaticamente */
+	letter-spacing: 0.01em;
 }
 
-/* Corpo de texto — Josefin Sans em peso normal */
-body, p, li, input, textarea, select {
-	font-family: 'Josefin Sans', sans-serif;
-	font-weight: 400;
+/* Corpo de texto usa Josefin Sans */
+/* !important garante prioridade sobre o template */
+body, input, textarea, select {
+	font-family: 'Josefin Sans', 'Source Sans Pro', sans-serif !important;
+	font-size: 13.5pt;
+	line-height: 1.8em;
+	letter-spacing: 0.01em;
 }
 
 
 /* =============================================================
-   2. CORES
-   Paleta escolhida para transmitir uma identidade vintage:
-   - Navy (#1e3a6e):   cor principal — header, botoes, links, destaques
-   - Navy hover (#2a4d8f): navy mais claro para efeitos de hover
-   - Creme (#f7f4ef):  fundo do conteudo principal — ar artesanal
-   - Dourado (#c9a84c): detalhes — subtitulo do banner hero
-   - Footer (#1a1a2e): fundo do rodape — contraste escuro
+   2. LINKS
+   O template original usa vermelho (#d52349) nos links.
+   Nos substituimos por navy (#1e3a6e) — cor principal da marca.
    ============================================================= */
 
-/* --- 2a. COR DO HEADER E NAV --- */
-/* O template original usa vermelho (#d52349) no header.
-   Substituimos por navy escuro (#1e3a6e) para a identidade da marca. */
-
-#header {
-	background-color: #1e3a6e;  /* navy — cor principal da marca */
-}
-
-/* Fundo do menu de navegacao */
-#nav > ul > li > a {
-	color: #ffffff;  /* texto branco no menu — contraste com fundo navy */
-}
-
-/* Cor do link ativo no menu (pagina atual) */
-#nav > ul > li.current > a,
-#nav > ul > li.current > a:hover {
-	background-color: #c9a84c;  /* dourado — destaca a pagina ativa */
-	color: #1e3a6e;             /* texto navy no destaque dourado */
-}
-
-/* Hover nos links do menu (ao passar o rato) */
-#nav > ul > li > a:hover {
-	background-color: #2a4d8f;  /* navy um pouco mais claro */
-	color: #ffffff;
-}
-
-/* --- 2b. FUNDO DO CONTEUDO PRINCIPAL --- */
-/* O template usa cinza claro (#f7f7f7) no fundo do #main.
-   Nos usamos um creme quente (#f7f4ef) — a diferenca e subtil mas
-   da um ar mais artesanal e acolhedor, alinhado com a estetica da marca. */
-
-#main {
-	background-color: #f7f4ef;  /* creme quente */
-}
-
-/* Cor do texto principal — quase preto mas nao totalmente (mais suave) */
-body {
-	color: #252122;
-}
-
-/* Links no conteudo — navy em vez do vermelho do template */
-#main a {
+a {
 	color: #1e3a6e;
 }
 
-#main a:hover {
-	color: #2a4d8f;
-}
-
-/* --- 2c. SUBTITULO DO BANNER (pagina Home) --- */
-/* O banner e a grande area com o titulo principal na Home.
-   O subtitulo fica em dourado para criar hierarquia visual. */
-
-#banner header p {
-	color: #c9a84c;  /* dourado — detalhe elegante */
-}
-
-/* --- 2e. COR DO FOOTER --- */
-/* O footer original do template e claro. Nos usamos um azul muito escuro
-   (#1a1a2e) para criar um contraste forte e um rodape com "peso" visual. */
-
-#footer {
-	background-color: #1a1a2e;  /* azul muito escuro — quase preto */
-	color: #cccccc;             /* texto cinza claro — legivel no fundo escuro */
-}
-
-/* Titulos dentro do footer — branco para destaque */
-#footer h2,
-#footer h3 {
-	color: #ffffff;
-}
-
-/* Links dentro do footer — cinza claro, ficam brancos ao hover */
-#footer a {
-	color: #aaaaaa;
-}
-
-#footer a:hover {
-	color: #ffffff;
-}
-
-/* Linha de copyright no fundo do footer */
-#copyright {
-	border-top-color: rgba(255, 255, 255, 0.1);  /* linha muito subtil */
-	color: #888888;
-}
-
-/* --- 2f. COR DOS BOTOES --- */
-/* O template usa vermelho nos botoes. Substituimos por navy.
-   Existem dois tipos de botao no template:
-   - .button      → botao solido (fundo navy, texto branco)
-   - .button.alt  → botao de contorno (fundo transparente, borda e texto navy)
-   O !important e necessario para ter prioridade sobre as regras do template. */
-
-.button {
-	background-color: #1e3a6e !important;
-	border-color: #1e3a6e !important;
-	color: #ffffff !important;
-}
-
-.button:hover {
-	background-color: #2a4d8f !important;  /* navy mais claro ao hover */
-	border-color: #2a4d8f !important;
-}
-
-/* Botao alternativo: contorno sem preenchimento */
-.button.alt {
-	background-color: transparent !important;
-	border-color: #1e3a6e !important;
-	color: #1e3a6e !important;
-}
-
-.button.alt:hover {
-	background-color: #1e3a6e !important;  /* ao hover preenche de navy */
-	color: #ffffff !important;
+a:hover {
+	color: #2a4d8f;  /* navy um pouco mais claro ao hover */
 }
 
 
 /* =============================================================
-   3. COMPONENTES
-   Elementos visuais reutilizaveis em todas as paginas:
-   - .preco: estilo para o preco dos produtos
-   - .box:hover: efeito ao passar o rato nos cards
+   3. HEADER
+   O template original tem o header branco com borda cinza.
+   Nos mudamos a borda para navy (#1e3a6e) e ajustamos o logo.
+   O fundo continua branco — apenas a borda inferior muda.
    ============================================================= */
 
-/* --- 3a. PRECO DOS PRODUTOS --- */
-/* .preco e uma classe que criamos — nao existe no template.
-   Usamos <span class="preco"> no HTML para marcar o preco
-   e aqui definimos o seu aspeto visual. */
-
-.preco {
-	display: block;          /* ocupa a sua propria linha (em vez de ficar inline) */
-	font-size: 1.1em;        /* ligeiramente maior que o texto normal */
-	font-weight: 700;        /* bold */
-	color: #1e3a6e;          /* navy — destaque sem ser agressivo */
-	margin-top: 0.2em;       /* espaco pequeno acima do preco */
-	font-family: 'Josefin Sans', sans-serif;
+/* Borda inferior navy em vez de cinza (#ccc) */
+#header {
+	border-bottom: solid 2px #1e3a6e;
 }
 
-/* --- 3b. HOVER NOS CARDS --- */
-/* Efeito ao passar o rato num card de produto (.box):
-   o card sobe ligeiramente e aparece uma sombra — da sensacao de "levantar".
-   transition: define quanto tempo demora a animacao (0.25s = 250 milissegundos) */
+/* Logo: aumenta ligeiramente o tamanho e aplica Cormorant */
+#header h1 {
+	font-family: 'Cormorant Garamond', Georgia, serif;
+	font-weight: 900;
+	font-size: 2.75em;
+	letter-spacing: -0.02em;
+	text-transform: uppercase;
+}
+
+/* Cor do logo — mantemos escuro sobre fundo branco */
+#header h1 a {
+	color: #252122;
+}
+
+
+/* =============================================================
+   4. NAV (menu de navegacao)
+   Duas alteracoes:
+   a) Pagina ativa: de vermelho (#d52349) para navy (#1e3a6e)
+   b) Hover: de cinza (#f3f3f3) para bege (#f0ede6)
+   ============================================================= */
+
+/* Link da pagina ativa fica com fundo navy e texto branco */
+#nav > ul > li.current > a {
+	background: #1e3a6e;
+	color: #ffffff !important;
+	font-weight: 700;
+}
+
+/* Hover: bege quente em vez de cinza frio */
+#nav > ul > li:hover > a,
+#nav > ul > li.active > a {
+	background: #f0ede6;
+}
+
+/* Estilo dos links do menu — uppercase, Josefin Sans */
+#nav > ul > li > a {
+	font-family: 'Josefin Sans', sans-serif;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	font-size: 0.8em;
+}
+
+
+/* =============================================================
+   5. BANNER (hero da Home)
+   O template original tem o banner em azul claro (#CCE8F4).
+   Nos usamos navy escuro (#0d1b3e) para um ar mais sofisticado.
+   A caixa de texto fica com fundo semi-transparente navy.
+   ============================================================= */
+
+/* Fundo do banner: navy escuro (o template usava azul claro) */
+#banner {
+	background-color: #0d1b3e;
+}
+
+/* Caixa de texto dentro do banner: navy semi-transparente */
+/* (o template usava quase-preto rgba(34,30,31,0.98)) */
+#banner header {
+	background-color: rgba(14, 27, 62, 0.95);
+}
+
+/* Titulo do banner: mantemos branco e adicionamos italico elegante */
+#banner header h2 {
+	font-family: 'Cormorant Garamond', Georgia, serif;
+	font-size: 3.5em;
+	font-weight: 700;
+	font-style: italic;
+	line-height: 1.1;
+	letter-spacing: 0.02em;
+	color: #ffffff;
+}
+
+/* Subtitulo do banner: dourado (#c9a84c) — o template usava vermelho */
+#banner header p {
+	color: #c9a84c;
+	font-family: 'Josefin Sans', sans-serif;
+	font-weight: 300;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	font-size: 0.85em;
+}
+
+
+/* =============================================================
+   6. BOTOES
+   O template original tem botoes vermelhos (#d52349).
+   Nos mudamos para navy (#1e3a6e).
+   Ha dois tipos:
+   - .button        → solido navy (fundo navy, texto branco)
+   - .button.alt    → alternativo escuro (fundo quase-preto)
+   ============================================================= */
+
+/* Botao principal: navy solido */
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+button,
+.button {
+	background: #1e3a6e !important;
+	border-color: #1e3a6e !important;
+	color: #ffffff !important;
+	font-family: 'Josefin Sans', sans-serif;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	font-size: 0.75em !important;
+	font-weight: 600;
+}
+
+input[type="button"]:hover,
+input[type="submit"]:hover,
+input[type="reset"]:hover,
+button:hover,
+.button:hover {
+	background: #2a4d8f !important;  /* navy mais claro ao hover */
+	border-color: #2a4d8f !important;
+}
+
+input[type="button"]:active,
+input[type="submit"]:active,
+input[type="reset"]:active,
+button:active,
+.button:active {
+	background: #162d56 !important;
+}
+
+/* Botao alternativo: escuro (quase-preto) em vez de vermelho */
+input[type="button"].alt,
+input[type="submit"].alt,
+input[type="reset"].alt,
+button.alt,
+.button.alt {
+	background: #252122 !important;
+	border-color: #252122 !important;
+	color: #ffffff !important;
+}
+
+input[type="button"].alt:hover,
+input[type="submit"].alt:hover,
+input[type="reset"].alt:hover,
+button.alt:hover,
+.button.alt:hover {
+	background: #1a1a2e !important;
+	border-color: #1a1a2e !important;
+}
+
+
+/* =============================================================
+   7. MAIN (area de conteudo principal)
+   O template original tem o fundo cinza (#f7f7f7).
+   Nos mudamos para creme quente (#f7f4ef) — mais artesanal.
+   Tambem precisamos de atualizar o fundo dos h2 das seccoes.
+   ============================================================= */
+
+/* Fundo creme em vez de cinza */
+#main {
+	background-color: #f7f4ef;
+}
+
+/* Os h2 de seccao (header.major h2) tem fundo proprio no template.
+   Precisamos de atualizar esse fundo para o creme para ficarem
+   integrados com o fundo do #main. */
+#main .major h2 {
+	background: #f7f4ef;
+}
+
+/* Versao responsiva (medium): mesmo fundo creme */
+@media screen and (max-width: 980px) {
+	#main .major h2 {
+		background: #f7f4ef;
+	}
+}
+
+
+/* =============================================================
+   8. FOOTER (rodape)
+   O template original nao tem fundo proprio no footer —
+   aparece o fundo do body (#252122, cinza escuro).
+   Nos definimos explicitamente navy escuro (#1a1a2e).
+   ============================================================= */
+
+#footer {
+	background: #1a1a2e;
+}
+
+/* Separadores nas listas do footer */
+#footer ul.contact li,
+#footer ul.dates li,
+#footer ul.divided li {
+	border-top-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Titulos do footer: Josefin Sans uppercase dourado */
+/* O dourado (#c9a84c) cria hierarquia sem ser demasiado brilhante */
+#footer h2 {
+	font-family: 'Josefin Sans', sans-serif;
+	font-weight: 700;
+	font-size: 0.8em;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	color: #c9a84c;
+}
+
+
+/* =============================================================
+   9. TIPOGRAFIA VISUAL (polimento de estilos)
+   Ajustes finos de tipografia para varios elementos do site.
+   ============================================================= */
+
+/* --- Secao major (cabecalhos de seccao com linha decorativa) --- */
+/* O template original tem um h2 inline sobre uma linha horizontal.
+   Nos usamos um estilo diferente: h2 maior com sublinhado navy. */
+.major h2 {
+	position: relative;
+	padding-bottom: 0.6em;
+	font-size: 2em;
+	font-style: italic;
+	font-weight: 700;
+}
+
+/* Linha navy por baixo do titulo */
+.major h2::after {
+	content: '';
+	display: block;
+	width: 2.5em;
+	height: 2px;
+	background: #1e3a6e;
+	margin: 0.5em auto 0;
+	border-radius: 2px;
+}
+
+/* --- Secao intro (3 colunas de icones na Home) --- */
+#intro h2 {
+	font-size: 1.4em;
+	font-weight: 600;
+	font-style: italic;
+}
+
+/* --- Preco dos produtos --- */
+/* .preco e uma classe propria que criamos — nao existe no template */
+.preco {
+	font-family: 'Josefin Sans', sans-serif;
+	font-weight: 700;
+	font-size: 0.95em;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: #1e3a6e;
+	display: block;
+	margin: 0.5em 0;
+}
+
+/* --- Cards de produto (.box) --- */
+/* Cantos ligeiramente arredondados */
+.box {
+	border-radius: 6px;
+}
+
+/* Tamanho e espacamento do titulo do produto */
+.box h3 {
+	font-size: 1.35em;
+	line-height: 1.3;
+	font-weight: 600;
+}
+
+/* --- Titulo da pagina Sobre e Contactos --- */
+.box.post h2 {
+	font-style: italic;
+	font-size: 2.2em;
+}
+
+/* --- Ligaduras tipograficas nos headings --- */
+h1, h2, h3 {
+	font-feature-settings: "liga" 1, "kern" 1;
+}
+
+/* --- Cabecalho de seccao da colecao --- */
+.colecao-header {
+	margin: 2em 0 1em 0;
+	padding-bottom: 0.5em;
+	border-bottom: 2px solid #1e3a6e;
+}
+
+.colecao-header h2 {
+	font-size: 1.5em;
+	color: #1e3a6e;
+	font-style: italic;
+	margin: 0;
+}
+
+/* --- Separador entre colecoes --- */
+.colecao-separador {
+	width: 100%;
+	margin: 2em 0 1em 0;
+}
+
+.colecao-separador header.major {
+	border-top: 2px solid #1e3a6e;
+	padding-top: 1.5em;
+	margin-bottom: 0.5em;
+	background: none;
+}
+
+
+/* =============================================================
+   10. HOVER NOS CARDS
+   Efeito ao passar o rato num card de produto (.box):
+   o card sobe 5px e aparece uma sombra navy subtil.
+   REQUISITO DO TRABALHO: o site deve ter efeitos hover.
+   ============================================================= */
 
 .box {
 	transition: transform 0.25s ease, box-shadow 0.25s ease;
-	/* transition diz ao browser para animar suavemente as propriedades listadas */
+	/* transition: anima suavemente ao longo de 0.25 segundos */
 }
 
 .box:hover {
 	transform: translateY(-5px);
-	/* translateY(-5px) = mover 5 pixels para cima */
+	/* translateY(-5px) = move 5 pixels para cima */
 	box-shadow: 0 8px 24px rgba(30, 58, 110, 0.15);
-	/* box-shadow: horizontal vertical blur cor-com-transparencia */
-	/* Sombra navy (30, 58, 110 = #1e3a6e) a 15% de opacidade */
+	/* sombra navy (cor #1e3a6e = rgb 30,58,110) com 15% opacidade */
 }
 
 
 /* =============================================================
-   4. SIDEBAR E ACCORDION
-   Estilo da barra lateral da pagina Colecao.
-   O accordion usa o elemento HTML5 nativo <details>/<summary>
-   — funciona sem JavaScript, apenas com HTML e CSS.
+   11. PRODUTO SLIDER — SELETOR DE COR (CSS-only)
+   Tecnica: Radio Button Hack
+   - Radio inputs ficam invisiveis (display:none)
+   - 3 imagens ficam sobrepostas (position:absolute)
+   - CSS usa o operador ~ (sibling combinator) para mostrar/esconder
+   - Clicar na bolinha = clicar no radio correspondente (for/id)
    ============================================================= */
 
-/* --- 4a. CONTENTOR DA SIDEBAR --- */
+/* --- Esconder os radio inputs de cor --- */
+.cor-r { display: none; }
 
+/* --- Wrapper do slider: ocupa toda a largura do topo do card --- */
+/* A posicao negativa faz o slider "sangrar" ate as bordas do card */
+.box .produto-slider {
+	position: relative;
+	width: auto;
+	left: 1.75em;         /* alinha com o padding do .box */
+	top: 1.75em;
+	margin: -4.5em 0 2em -3.5em;
+	overflow: hidden;
+	border-radius: 4px 4px 0 0;  /* cantos superiores arredondados */
+}
+
+/* --- Area da imagem: quadrada, sem corte --- */
+.img-wrapper {
+	position: relative;
+	aspect-ratio: 1 / 1;   /* forcamos altura = largura (quadrado) */
+	background: #f7f4ef;   /* fundo creme enquanto carrega */
+	overflow: hidden;
+}
+
+/* --- As 3 imagens ficam sobrepostas na mesma area --- */
+.img-wrapper img {
+	position: absolute;     /* sai do fluxo normal */
+	inset: 0;               /* equivale a top:0; right:0; bottom:0; left:0 */
+	width: 100%;
+	height: 100%;
+	object-fit: cover;      /* preenche o espaco sem distorcer */
+	object-position: center;
+	display: block;
+	transition: opacity 0.35s ease;  /* animacao suave ao trocar */
+}
+
+/* Estado inicial: azul visivel, verde e rosa ocultos */
+.img-azul  { opacity: 1; }
+.img-verde { opacity: 0; }
+.img-rosa  { opacity: 0; }
+
+/* --- Faixa das bolinhas de cor --- */
+.cor-dots {
+	display: flex;
+	gap: 10px;
+	justify-content: center;
+	padding: 9px 0;
+	background: #f0ece4;  /* fundo bege subtil */
+}
+
+/* Estilo base de cada bolinha */
+.cor-dot {
+	display: block;
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;              /* circulo perfeito */
+	cursor: pointer;
+	opacity: 0.5;                    /* dimmed por defeito */
+	transform: scale(1);
+	transition: opacity 0.22s, transform 0.22s, box-shadow 0.22s;
+	border: 2px solid rgba(255, 255, 255, 0.6);
+}
+
+.cor-dot:hover { opacity: 0.82; transform: scale(1.1); }
+
+/* Cores das bolinhas */
+.cdot-azul  { background-color: #1e3a6e; }
+.cdot-verde { background-color: #2d7a4f; }
+.cdot-rosa  { background-color: #d4547a; }
+
+/* Bolinha azul ativa por defeito (ring + scale) */
+.cdot-azul {
+	opacity: 1;
+	transform: scale(1.22);
+	box-shadow: 0 0 0 2.5px #f0ece4, 0 0 0 4.5px #1e3a6e;
+}
+
+/* --- Troca de imagem quando o radio verde e selecionado --- */
+/* O "~" seleciona o elemento .produto-slider que vem DEPOIS do radio */
+/* REGRA: os radios tem de estar ANTES do .produto-slider no HTML */
+
+#p1-verde:checked ~ .produto-slider .img-verde,
+#p2-verde:checked ~ .produto-slider .img-verde,
+#p3-verde:checked ~ .produto-slider .img-verde,
+#p4-verde:checked ~ .produto-slider .img-verde,
+#p5-verde:checked ~ .produto-slider .img-verde,
+#p6-verde:checked ~ .produto-slider .img-verde,
+#p7-verde:checked ~ .produto-slider .img-verde,
+#p8-verde:checked ~ .produto-slider .img-verde { opacity: 1; }
+
+#p1-rosa:checked  ~ .produto-slider .img-rosa,
+#p2-rosa:checked  ~ .produto-slider .img-rosa,
+#p3-rosa:checked  ~ .produto-slider .img-rosa,
+#p4-rosa:checked  ~ .produto-slider .img-rosa,
+#p5-rosa:checked  ~ .produto-slider .img-rosa,
+#p6-rosa:checked  ~ .produto-slider .img-rosa,
+#p7-rosa:checked  ~ .produto-slider .img-rosa,
+#p8-rosa:checked  ~ .produto-slider .img-rosa  { opacity: 1; }
+
+/* Esconde a imagem azul quando verde ou rosa esta ativo */
+#p1-verde:checked ~ .produto-slider .img-azul,
+#p2-verde:checked ~ .produto-slider .img-azul,
+#p3-verde:checked ~ .produto-slider .img-azul,
+#p4-verde:checked ~ .produto-slider .img-azul,
+#p5-verde:checked ~ .produto-slider .img-azul,
+#p6-verde:checked ~ .produto-slider .img-azul,
+#p7-verde:checked ~ .produto-slider .img-azul,
+#p8-verde:checked ~ .produto-slider .img-azul,
+#p1-rosa:checked  ~ .produto-slider .img-azul,
+#p2-rosa:checked  ~ .produto-slider .img-azul,
+#p3-rosa:checked  ~ .produto-slider .img-azul,
+#p4-rosa:checked  ~ .produto-slider .img-azul,
+#p5-rosa:checked  ~ .produto-slider .img-azul,
+#p6-rosa:checked  ~ .produto-slider .img-azul,
+#p7-rosa:checked  ~ .produto-slider .img-azul,
+#p8-rosa:checked  ~ .produto-slider .img-azul  { opacity: 0; }
+
+/* --- Estado das bolinhas conforme cor selecionada --- */
+
+/* Desativar bolinha azul quando verde ou rosa ativo */
+#p1-verde:checked ~ .produto-slider .cdot-azul,
+#p2-verde:checked ~ .produto-slider .cdot-azul,
+#p3-verde:checked ~ .produto-slider .cdot-azul,
+#p4-verde:checked ~ .produto-slider .cdot-azul,
+#p5-verde:checked ~ .produto-slider .cdot-azul,
+#p6-verde:checked ~ .produto-slider .cdot-azul,
+#p7-verde:checked ~ .produto-slider .cdot-azul,
+#p8-verde:checked ~ .produto-slider .cdot-azul,
+#p1-rosa:checked  ~ .produto-slider .cdot-azul,
+#p2-rosa:checked  ~ .produto-slider .cdot-azul,
+#p3-rosa:checked  ~ .produto-slider .cdot-azul,
+#p4-rosa:checked  ~ .produto-slider .cdot-azul,
+#p5-rosa:checked  ~ .produto-slider .cdot-azul,
+#p6-rosa:checked  ~ .produto-slider .cdot-azul,
+#p7-rosa:checked  ~ .produto-slider .cdot-azul,
+#p8-rosa:checked  ~ .produto-slider .cdot-azul {
+	opacity: 0.5;
+	transform: scale(1);
+	box-shadow: none;
+}
+
+/* Ativar bolinha verde */
+#p1-verde:checked ~ .produto-slider .cdot-verde,
+#p2-verde:checked ~ .produto-slider .cdot-verde,
+#p3-verde:checked ~ .produto-slider .cdot-verde,
+#p4-verde:checked ~ .produto-slider .cdot-verde,
+#p5-verde:checked ~ .produto-slider .cdot-verde,
+#p6-verde:checked ~ .produto-slider .cdot-verde,
+#p7-verde:checked ~ .produto-slider .cdot-verde,
+#p8-verde:checked ~ .produto-slider .cdot-verde {
+	opacity: 1;
+	transform: scale(1.22);
+	box-shadow: 0 0 0 2.5px #f0ece4, 0 0 0 4.5px #2d7a4f;
+}
+
+/* Ativar bolinha rosa */
+#p1-rosa:checked ~ .produto-slider .cdot-rosa,
+#p2-rosa:checked ~ .produto-slider .cdot-rosa,
+#p3-rosa:checked ~ .produto-slider .cdot-rosa,
+#p4-rosa:checked ~ .produto-slider .cdot-rosa,
+#p5-rosa:checked ~ .produto-slider .cdot-rosa,
+#p6-rosa:checked ~ .produto-slider .cdot-rosa,
+#p7-rosa:checked ~ .produto-slider .cdot-rosa,
+#p8-rosa:checked ~ .produto-slider .cdot-rosa {
+	opacity: 1;
+	transform: scale(1.22);
+	box-shadow: 0 0 0 2.5px #f0ece4, 0 0 0 4.5px #d4547a;
+}
+
+/* Responsivo: ajusta o bleed em telemovel */
+@media screen and (max-width: 736px) {
+	.box .produto-slider {
+		left: 15px;
+		top: 15px;
+		margin: -40px 0 30px -30px;
+	}
+}
+
+
+/* =============================================================
+   12. FILTROS CSS-ONLY (colecao.html)
+   Filtragem por categoria sem JavaScript.
+   Funciona com radio inputs colocados ANTES do .container
+   dentro de #main. O CSS usa ~ para mostrar/esconder produtos.
+
+   Classes de categoria nos produtos (.produto):
+   - .cat-oi     = Outono/Inverno
+   - .cat-pv     = Primavera/Verao
+   - .cat-homem  = Homem
+   - .cat-mulher = Mulher
+   - .cat-temp   = Edicao Temporaria
+   ============================================================= */
+
+/* Esconder os radio inputs de filtro */
+.filtro-r { display: none; }
+
+/* Quando um filtro esta ativo, esconde os produtos sem essa categoria */
+/* :not(.cat-oi) = "todos os produtos que NAO sao da categoria OI" */
+#f-oi:checked     ~ .container .produto:not(.cat-oi)     { display: none; }
+#f-pv:checked     ~ .container .produto:not(.cat-pv)     { display: none; }
+#f-homem:checked  ~ .container .produto:not(.cat-homem)  { display: none; }
+#f-mulher:checked ~ .container .produto:not(.cat-mulher) { display: none; }
+#f-temp:checked   ~ .container .produto:not(.cat-temp)   { display: none; }
+
+/* --- Barra de reset "Ver Todos" --- */
+.filtro-reset-bar {
+	margin-bottom: 1.5em;
+}
+
+.filter-reset-btn {
+	display: inline-block;
+	padding: 0.5em 1.2em;
+	background: #f7f4ef;
+	border: 1px solid #1e3a6e;
+	border-radius: 20px;
+	color: #1e3a6e;
+	font-size: 0.85em;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background 0.2s ease, color 0.2s ease;
+}
+
+.filter-reset-btn:hover,
+#f-todos:checked ~ .container .filter-reset-btn {
+	background: #1e3a6e;
+	color: #fff;
+}
+
+
+/* =============================================================
+   13. SIDEBAR — ACCORDION DE FILTROS
+   Estilo da barra lateral da colecao.
+   O accordion usa os elementos HTML5 nativos <details>/<summary>
+   com as classes .filter-group e .filter-title.
+   ============================================================= */
+
+/* --- Contentor da sidebar --- */
 .filtros-sidebar {
-	background-color: #ffffff;      /* fundo branco */
-	border: 1px solid #e8e4dd;      /* borda creme subtil */
-	border-radius: 6px;             /* cantos arredondados */
-	padding: 1.5em;                 /* espaco interior */
-	position: sticky;               /* fica "presa" ao fazer scroll */
-	top: 1em;                       /* distancia ao topo da janela quando sticky */
+	position: sticky;   /* fica "presa" ao fazer scroll */
+	top: 1.5em;         /* distancia ao topo da janela */
 }
 
 /* Titulo da sidebar */
-.filtros-sidebar h3 {
-	font-family: 'Josefin Sans', sans-serif;
-	font-size: 0.75em;
-	font-weight: 700;
-	letter-spacing: 0.15em;
-	text-transform: uppercase;
-	color: #888888;                 /* cinza — subtil, nao competindo com os titulos */
+.filtros-titulo {
+	font-family: 'Cormorant Garamond', Georgia, serif;
+	font-size: 1.3em;
+	color: #1e3a6e;
 	margin-bottom: 1em;
 	padding-bottom: 0.5em;
-	border-bottom: 1px solid #e8e4dd;
+	border-bottom: 2px solid #1e3a6e;
 }
 
-/* --- 4b. ESTILOS DO ACCORDION <details>/<summary> --- */
-
-/* Cada bloco accordion */
-.filtros-sidebar details {
-	margin-bottom: 0.75em;
-	border-bottom: 1px solid #f0ece6;
-	padding-bottom: 0.75em;
+/* --- Bloco de botoes de filtro --- */
+.filtro-botoes {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5em;
+	margin-bottom: 1.5em;
 }
 
-/* O titulo clicavel */
-.filtros-sidebar summary {
+/* Botoes de filtro (labels clicaveis) */
+.filter-btn {
+	display: inline-block;
+	padding: 0.5em 1em;
+	border-radius: 20px;
+	font-size: 0.8em;
 	font-family: 'Josefin Sans', sans-serif;
 	font-weight: 600;
-	font-size: 0.85em;
-	color: #1e3a6e;                 /* navy */
-	cursor: pointer;                /* cursor de mao ao passar — indica que e clicavel */
-	padding: 0.4em 0;
-	list-style: none;               /* remove o triangulo default do browser */
+	letter-spacing: 0.04em;
+	color: #5d5d5d;
+	cursor: pointer;
+	transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+	border: 1px solid #d0ccc5;
+	background: #fff;
 }
 
-/* Remove o marcador em Firefox/Chrome */
-.filtros-sidebar summary::-webkit-details-marker { display: none; }
-
-/* Adiciona um "+" antes do titulo quando fechado, "-" quando aberto */
-.filtros-sidebar summary::before {
-	content: "+ ";
-	color: #c9a84c;                 /* dourado */
-}
-.filtros-sidebar details[open] summary::before {
-	content: "- ";
+.filter-btn:hover {
+	background: #f7f4ef;
+	color: #1e3a6e;
+	border-color: #1e3a6e;
 }
 
-/* Hover no summary */
-.filtros-sidebar summary:hover {
-	color: #2a4d8f;
+/* Botao ativo: fundo navy quando o radio correspondente esta checked */
+#f-todos:checked ~ .container .filtros-sidebar label[for="f-todos"],
+#f-oi:checked    ~ .container .filtros-sidebar label[for="f-oi"],
+#f-pv:checked    ~ .container .filtros-sidebar label[for="f-pv"],
+#f-homem:checked ~ .container .filtros-sidebar label[for="f-homem"],
+#f-mulher:checked ~ .container .filtros-sidebar label[for="f-mulher"],
+#f-temp:checked  ~ .container .filtros-sidebar label[for="f-temp"] {
+	background: #1e3a6e;
+	color: #fff;
+	border-color: #1e3a6e;
 }
 
-/* Lista dentro do accordion */
-.filtros-sidebar ul {
+/* --- Cada bloco accordion (<details class="filter-group">) --- */
+.filter-group {
+	background: #ffffff;
+	border: 1px solid #e0dbd4;
+	border-left: 3px solid transparent;  /* borda esquerda aparece ao abrir */
+	border-radius: 4px;
+	margin-bottom: 0.6em;
+	overflow: hidden;
+	transition: border-left-color 0.2s ease;
+}
+
+/* Quando o accordion esta aberto: borda esquerda navy */
+.filter-group[open] {
+	border-left-color: #1e3a6e;
+}
+
+/* Titulo clicavel do accordion (<summary class="filter-title">) */
+.filter-title {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 0.9em 1.2em;
+	font-family: 'Josefin Sans', sans-serif;
+	font-size: 0.75em;
+	letter-spacing: 0.15em;
+	text-transform: uppercase;
+	font-weight: 700;
+	color: #252122;
+	cursor: pointer;      /* cursor de mao — indica que e clicavel */
+	list-style: none;     /* remove triangulo default do browser */
+	user-select: none;
+	background: #fff;
+	transition: background 0.15s ease, color 0.15s ease;
+}
+
+/* Remove o marcador nativo do browser */
+.filter-title::-webkit-details-marker { display: none; }
+
+/* Seta ▾ no lado direito do titulo */
+.filter-title::after {
+	content: '▾';
+	font-size: 0.8em;
+	color: #1e3a6e;
+	transition: transform 0.25s ease;
+	display: inline-block;
+}
+
+/* Seta roda 180° quando o accordion esta aberto */
+.filter-group[open] .filter-title::after {
+	transform: rotate(180deg);
+}
+
+.filter-title:hover {
+	background: #f7f4ef;
+	color: #1e3a6e;
+}
+
+.filter-group[open] .filter-title {
+	color: #1e3a6e;
+	background: #f7f4ef;
+}
+
+/* Lista de itens dentro do accordion */
+.filter-list {
 	list-style: none;
-	padding: 0.5em 0 0 0.5em;
 	margin: 0;
+	padding: 0 0.8em 0.8em 0.8em;
 }
 
-.filtros-sidebar ul li {
-	font-size: 0.82em;
-	color: #555555;
+.filter-list li {
+	font-size: 0.85em;
+	color: #5d5d5d;
 	padding: 0.2em 0;
 	font-family: 'Josefin Sans', sans-serif;
 }
 
 
 /* =============================================================
-   5. COLECAO — FUNCIONALIDADES AVANCADAS (CSS-only)
-   Esta seccao usa uma tecnica chamada "radio button hack":
-   - Inputs do tipo radio ficam invisiveis mas controlam o CSS
-   - O simbolo ~ (sibling combinator) seleciona elementos irmaos
-   - Permite trocar imagens de cor e filtrar produtos SEM JavaScript
+   14. VISTA DO PRODUTO 1 (galeria frente / lateral / costas)
+   Apenas o produto 1 tem galeria de 3 vistas com setas.
+   Tecnica: Radio inputs de vista + CSS sibling combinator ~
+   Setas sao labels ligadas a radios por for/id.
    ============================================================= */
 
-/* --- 5a. ESCONDER OS RADIO INPUTS --- */
-/* Os radio inputs existem no HTML mas NAO devem aparecer visualmente */
-.cor-r {
-	display: none;  /* completamente invisiveis e nao ocupam espaco */
+/* Esconder os radio inputs de vista */
+.vista-r { display: none; }
+
+/* Slides sobrepostos dentro do img-wrapper */
+.slide-p1 {
+	position: absolute;
+	inset: 0;
+	display: none;  /* todos escondidos por omissao */
 }
 
-/* --- 5b. CONTENTOR DAS IMAGENS SOBREPOSTAS --- */
-/* .img-wrapper funciona como uma "moldura" quadrada */
-/* As 3 imagens ficam sobrepostas dentro desta moldura */
-.img-wrapper {
-	position: relative;     /* necessario para os filhos absolute funcionarem */
-	aspect-ratio: 1 / 1;   /* a largura e igual a altura (quadrado) */
-	overflow: hidden;       /* esconde o que sair fora da moldura */
-	background: #f8f7f4;    /* fundo creme subtil enquanto as imagens carregam */
-	border-radius: 4px;     /* cantos ligeiramente arredondados */
-	margin-bottom: 0.5em;
-}
+/* Slide ativo conforme radio selecionado */
+#p1-v1:checked ~ .produto-slider .sp1-v1 { display: block; }
+#p1-v2:checked ~ .produto-slider .sp1-v2 { display: block; }
+#p1-v3:checked ~ .produto-slider .sp1-v3 { display: block; }
 
-/* Cada imagem dentro do wrapper fica sobreposta */
-.img-wrapper img {
-	position: absolute;     /* sai do fluxo normal, fica em cima das outras */
-	inset: 0;               /* equivale a top:0; right:0; bottom:0; left:0 */
+/* Imagens dentro dos slides */
+.slide-p1 img {
+	position: absolute;
+	inset: 0;
 	width: 100%;
 	height: 100%;
-	object-fit: contain;    /* imagem fica inteira, sem cortes, centrada */
-	opacity: 0;             /* todas invisiveis por omissao */
-	transition: opacity 0.3s ease;  /* animacao suave ao trocar de cor */
+	object-fit: cover;
+	object-position: center;
+	display: block;
 }
 
-/* Por omissao, a imagem azul e a visivel */
-.img-azul { opacity: 1; }
-
-/* --- 5c. TROCA DE IMAGEM POR COR (sibling combinator ~) --- */
-/* Quando um radio verde for selecionado (checked):
-   - a imagem verde fica visivel (opacity:1)
-   - a imagem azul fica invisivel (opacity:0)
-   O "~" seleciona o .img-wrapper que e IRMAO do radio no HTML */
-
-/* PRODUTO 1 */
-#p1-verde:checked ~ .img-wrapper .img-verde { opacity: 1; }
-#p1-verde:checked ~ .img-wrapper .img-azul  { opacity: 0; }
-#p1-rosa:checked  ~ .img-wrapper .img-rosa  { opacity: 1; }
-#p1-rosa:checked  ~ .img-wrapper .img-azul  { opacity: 0; }
-
-/* PRODUTO 2 */
-#p2-verde:checked ~ .img-wrapper .img-verde { opacity: 1; }
-#p2-verde:checked ~ .img-wrapper .img-azul  { opacity: 0; }
-#p2-rosa:checked  ~ .img-wrapper .img-rosa  { opacity: 1; }
-#p2-rosa:checked  ~ .img-wrapper .img-azul  { opacity: 0; }
-
-/* PRODUTO 3 */
-#p3-verde:checked ~ .img-wrapper .img-verde { opacity: 1; }
-#p3-verde:checked ~ .img-wrapper .img-azul  { opacity: 0; }
-#p3-rosa:checked  ~ .img-wrapper .img-rosa  { opacity: 1; }
-#p3-rosa:checked  ~ .img-wrapper .img-azul  { opacity: 0; }
-
-/* PRODUTO 4 */
-#p4-verde:checked ~ .img-wrapper .img-verde { opacity: 1; }
-#p4-verde:checked ~ .img-wrapper .img-azul  { opacity: 0; }
-#p4-rosa:checked  ~ .img-wrapper .img-rosa  { opacity: 1; }
-#p4-rosa:checked  ~ .img-wrapper .img-azul  { opacity: 0; }
-
-/* PRODUTO 5 */
-#p5-verde:checked ~ .img-wrapper .img-verde { opacity: 1; }
-#p5-verde:checked ~ .img-wrapper .img-azul  { opacity: 0; }
-#p5-rosa:checked  ~ .img-wrapper .img-rosa  { opacity: 1; }
-#p5-rosa:checked  ~ .img-wrapper .img-azul  { opacity: 0; }
-
-/* PRODUTO 6 */
-#p6-verde:checked ~ .img-wrapper .img-verde { opacity: 1; }
-#p6-verde:checked ~ .img-wrapper .img-azul  { opacity: 0; }
-#p6-rosa:checked  ~ .img-wrapper .img-rosa  { opacity: 1; }
-#p6-rosa:checked  ~ .img-wrapper .img-azul  { opacity: 0; }
-
-/* PRODUTO 7 */
-#p7-verde:checked ~ .img-wrapper .img-verde { opacity: 1; }
-#p7-verde:checked ~ .img-wrapper .img-azul  { opacity: 0; }
-#p7-rosa:checked  ~ .img-wrapper .img-rosa  { opacity: 1; }
-#p7-rosa:checked  ~ .img-wrapper .img-azul  { opacity: 0; }
-
-/* PRODUTO 8 */
-#p8-verde:checked ~ .img-wrapper .img-verde { opacity: 1; }
-#p8-verde:checked ~ .img-wrapper .img-azul  { opacity: 0; }
-#p8-rosa:checked  ~ .img-wrapper .img-rosa  { opacity: 1; }
-#p8-rosa:checked  ~ .img-wrapper .img-azul  { opacity: 0; }
-
-/* --- 5d. BOLINHAS DE COR (.cor-dots) --- */
-/* As bolinhas sao labels estilizadas como circulos coloridos */
-.cor-dots {
-	display: flex;          /* coloca as bolinhas em linha */
-	gap: 0.5em;             /* espaco entre bolinhas */
-	margin-bottom: 0.75em;
-	padding: 0 0.25em;
+/* Setas de navegacao (labels clicaveis) */
+.seta-p1 {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	z-index: 10;
+	display: none;  /* so aparecem quando a vista esta ativa */
+	background: rgba(0, 0, 0, 0.35);
+	color: #fff;
+	width: 32px;
+	height: 44px;
+	line-height: 44px;
+	text-align: center;
+	font-size: 1.6em;
+	cursor: pointer;
+	border-radius: 3px;
+	user-select: none;
+	transition: background 0.2s;
 }
 
-/* Estilo base de cada bolinha */
-.cor-dot {
-	display: inline-block;
-	width: 18px;
-	height: 18px;
-	border-radius: 50%;                 /* circulo perfeito */
-	border: 2px solid rgba(0,0,0,0.15); /* borda subtil */
-	cursor: pointer;                    /* cursor de mao (clicavel) */
-	transition: transform 0.15s ease, border-color 0.15s ease;
+.seta-p1:hover { background: rgba(0, 0, 0, 0.6); }
+.seta-p1.seta-prev { left: 8px; }
+.seta-p1.seta-next { right: 8px; }
+
+/* Mostrar setas conforme a vista ativa */
+#p1-v1:checked ~ .produto-slider .sp1-v1-prev,
+#p1-v1:checked ~ .produto-slider .sp1-v1-next { display: block; }
+
+#p1-v2:checked ~ .produto-slider .sp1-v2-prev,
+#p1-v2:checked ~ .produto-slider .sp1-v2-next { display: block; }
+
+#p1-v3:checked ~ .produto-slider .sp1-v3-prev,
+#p1-v3:checked ~ .produto-slider .sp1-v3-next { display: block; }
+
+/* Indicadores de vista (pontinhos na base da imagem) */
+.vista-dots-p1 {
+	position: absolute;
+	bottom: 8px;
+	left: 50%;
+	transform: translateX(-50%);
+	display: flex;
+	gap: 6px;
+	z-index: 10;
 }
 
-.cor-dot:hover {
-	transform: scale(1.2);              /* bolinha cresce ligeiramente ao hover */
-	border-color: rgba(0,0,0,0.4);
+.vdot-p1 {
+	display: block;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.5);
+	cursor: pointer;
+	transition: background 0.2s, transform 0.2s;
 }
 
-/* Cores das bolinhas */
-.cdot-azul  { background-color: #1e3a6e; }  /* navy */
-.cdot-verde { background-color: #2d7a4f; }  /* verde escuro */
-.cdot-rosa  { background-color: #d4688a; }  /* rosa */
+.vdot-p1:hover { background: rgba(255, 255, 255, 0.8); }
 
-/* Bolinha ativa (radio checked): borda destacada */
-#p1-azul:checked  ~ .cor-dots .cdot-azul,
-#p1-verde:checked ~ .cor-dots .cdot-verde,
-#p1-rosa:checked  ~ .cor-dots .cdot-rosa  { border-color: #1e3a6e; border-width: 3px; }
-
-#p2-azul:checked  ~ .cor-dots .cdot-azul,
-#p2-verde:checked ~ .cor-dots .cdot-verde,
-#p2-rosa:checked  ~ .cor-dots .cdot-rosa  { border-color: #1e3a6e; border-width: 3px; }
-
-#p3-azul:checked  ~ .cor-dots .cdot-azul,
-#p3-verde:checked ~ .cor-dots .cdot-verde,
-#p3-rosa:checked  ~ .cor-dots .cdot-rosa  { border-color: #1e3a6e; border-width: 3px; }
-
-#p4-azul:checked  ~ .cor-dots .cdot-azul,
-#p4-verde:checked ~ .cor-dots .cdot-verde,
-#p4-rosa:checked  ~ .cor-dots .cdot-rosa  { border-color: #1e3a6e; border-width: 3px; }
-
-#p5-azul:checked  ~ .cor-dots .cdot-azul,
-#p5-verde:checked ~ .cor-dots .cdot-verde,
-#p5-rosa:checked  ~ .cor-dots .cdot-rosa  { border-color: #1e3a6e; border-width: 3px; }
-
-#p6-azul:checked  ~ .cor-dots .cdot-azul,
-#p6-verde:checked ~ .cor-dots .cdot-verde,
-#p6-rosa:checked  ~ .cor-dots .cdot-rosa  { border-color: #1e3a6e; border-width: 3px; }
-
-#p7-azul:checked  ~ .cor-dots .cdot-azul,
-#p7-verde:checked ~ .cor-dots .cdot-verde,
-#p7-rosa:checked  ~ .cor-dots .cdot-rosa  { border-color: #1e3a6e; border-width: 3px; }
-
-#p8-azul:checked  ~ .cor-dots .cdot-azul,
-#p8-verde:checked ~ .cor-dots .cdot-verde,
-#p8-rosa:checked  ~ .cor-dots .cdot-rosa  { border-color: #1e3a6e; border-width: 3px; }
+/* Pontinho ativo */
+#p1-v1:checked ~ .produto-slider .vd-v1,
+#p1-v2:checked ~ .produto-slider .vd-v2,
+#p1-v3:checked ~ .produto-slider .vd-v3 {
+	background: #fff;
+	transform: scale(1.3);
+}

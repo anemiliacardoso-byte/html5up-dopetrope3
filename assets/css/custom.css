@@ -60,13 +60,63 @@ body, p, li, input, textarea, select {
 /* =============================================================
    2. CORES
    Paleta escolhida para transmitir uma identidade vintage:
-   - Navy (#1e3a6e):   cor principal — botoes, links, destaques
+   - Navy (#1e3a6e):   cor principal — header, botoes, links, destaques
+   - Navy hover (#2a4d8f): navy mais claro para efeitos de hover
    - Creme (#f7f4ef):  fundo do conteudo principal — ar artesanal
-   - Dourado (#c9a84c): detalhes — subtitulo do banner
+   - Dourado (#c9a84c): detalhes — subtitulo do banner hero
    - Footer (#1a1a2e): fundo do rodape — contraste escuro
    ============================================================= */
 
-/* (estilos de cores serao adicionados aqui) */
+/* --- 2a. COR DO HEADER E NAV --- */
+/* O template original usa vermelho (#d52349) no header.
+   Substituimos por navy escuro (#1e3a6e) para a identidade da marca. */
+
+#header {
+	background-color: #1e3a6e;  /* navy — cor principal da marca */
+}
+
+/* Fundo do menu de navegacao */
+#nav > ul > li > a {
+	color: #ffffff;  /* texto branco no menu — contraste com fundo navy */
+}
+
+/* Cor do link ativo no menu (pagina atual) */
+#nav > ul > li.current > a,
+#nav > ul > li.current > a:hover {
+	background-color: #c9a84c;  /* dourado — destaca a pagina ativa */
+	color: #1e3a6e;             /* texto navy no destaque dourado */
+}
+
+/* Hover nos links do menu (ao passar o rato) */
+#nav > ul > li > a:hover {
+	background-color: #2a4d8f;  /* navy um pouco mais claro */
+	color: #ffffff;
+}
+
+/* --- 2b. COR DOS BOTOES --- */
+/* Botoes principais (class="button") */
+.button {
+	background-color: #1e3a6e !important;
+	border-color: #1e3a6e !important;
+	color: #ffffff !important;
+}
+
+.button:hover {
+	background-color: #2a4d8f !important;
+	border-color: #2a4d8f !important;
+}
+
+/* Botoes alternativos (class="button alt") */
+.button.alt {
+	background-color: transparent !important;
+	border-color: #1e3a6e !important;
+	color: #1e3a6e !important;
+}
+
+.button.alt:hover {
+	background-color: #1e3a6e !important;
+	color: #ffffff !important;
+}
 
 
 /* =============================================================

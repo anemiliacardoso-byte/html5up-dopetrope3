@@ -124,7 +124,37 @@ body {
 	color: #c9a84c;  /* dourado — detalhe elegante */
 }
 
-/* --- 2d. COR DOS BOTOES --- */
+/* --- 2e. COR DO FOOTER --- */
+/* O footer original do template e claro. Nos usamos um azul muito escuro
+   (#1a1a2e) para criar um contraste forte e um rodape com "peso" visual. */
+
+#footer {
+	background-color: #1a1a2e;  /* azul muito escuro — quase preto */
+	color: #cccccc;             /* texto cinza claro — legivel no fundo escuro */
+}
+
+/* Titulos dentro do footer — branco para destaque */
+#footer h2,
+#footer h3 {
+	color: #ffffff;
+}
+
+/* Links dentro do footer — cinza claro, ficam brancos ao hover */
+#footer a {
+	color: #aaaaaa;
+}
+
+#footer a:hover {
+	color: #ffffff;
+}
+
+/* Linha de copyright no fundo do footer */
+#copyright {
+	border-top-color: rgba(255, 255, 255, 0.1);  /* linha muito subtil */
+	color: #888888;
+}
+
+/* --- 2f. COR DOS BOTOES --- */
 /* Botoes principais (class="button") */
 .button {
 	background-color: #1e3a6e !important;

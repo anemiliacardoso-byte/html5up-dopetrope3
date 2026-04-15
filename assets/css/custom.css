@@ -192,7 +192,37 @@ body {
    - .box:hover: efeito ao passar o rato nos cards
    ============================================================= */
 
-/* (estilos de componentes serao adicionados aqui) */
+/* --- 3a. PRECO DOS PRODUTOS --- */
+/* .preco e uma classe que criamos — nao existe no template.
+   Usamos <span class="preco"> no HTML para marcar o preco
+   e aqui definimos o seu aspeto visual. */
+
+.preco {
+	display: block;          /* ocupa a sua propria linha (em vez de ficar inline) */
+	font-size: 1.1em;        /* ligeiramente maior que o texto normal */
+	font-weight: 700;        /* bold */
+	color: #1e3a6e;          /* navy — destaque sem ser agressivo */
+	margin-top: 0.2em;       /* espaco pequeno acima do preco */
+	font-family: 'Josefin Sans', sans-serif;
+}
+
+/* --- 3b. HOVER NOS CARDS --- */
+/* Efeito ao passar o rato num card de produto (.box):
+   o card sobe ligeiramente e aparece uma sombra — da sensacao de "levantar".
+   transition: define quanto tempo demora a animacao (0.25s = 250 milissegundos) */
+
+.box {
+	transition: transform 0.25s ease, box-shadow 0.25s ease;
+	/* transition diz ao browser para animar suavemente as propriedades listadas */
+}
+
+.box:hover {
+	transform: translateY(-5px);
+	/* translateY(-5px) = mover 5 pixels para cima */
+	box-shadow: 0 8px 24px rgba(30, 58, 110, 0.15);
+	/* box-shadow: horizontal vertical blur cor-com-transparencia */
+	/* Sombra navy (30, 58, 110 = #1e3a6e) a 15% de opacidade */
+}
 
 
 /* =============================================================

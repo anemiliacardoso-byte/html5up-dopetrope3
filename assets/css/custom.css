@@ -1,0 +1,74 @@
+/*
+ * =============================================================
+ *  CUSTOM.CSS — AC Camisolas
+ *  Trabalho Universitário TP2 | ESTG/IPVC | Design do Produto
+ * =============================================================
+ *
+ *  IMPORTANTE:
+ *  Este ficheiro contem TODAS as alteracoes feitas ao template.
+ *  O ficheiro main.css e o template original — nao foi tocado.
+ *
+ *  Para perceber o que foi alterado, basta ler ESTE ficheiro.
+ *
+ *  Ordem das seccoes:
+ *  1. TIPOGRAFIA   — fontes Google Fonts nos headings
+ *  2. CORES        — paleta personalizada (navy, creme, dourado)
+ *  3. COMPONENTES  — cards de produto, preco, hover, botoes
+ *  4. SIDEBAR      — estilo da barra lateral e accordion
+ *  5. COLECAO      — seletor de cor e filtros (tecnica avancada CSS)
+ *
+ * =============================================================
+ */
+
+
+/* =============================================================
+   1. TIPOGRAFIA
+   Aplicamos a fonte Cormorant Garamond nos titulos (h1, h2, h3)
+   e mantemos a Josefin Sans no corpo de texto para contraste.
+   As fontes sao importadas via Google Fonts no <head> do HTML.
+   ============================================================= */
+
+/* (estilos de tipografia serao adicionados aqui) */
+
+
+/* =============================================================
+   2. CORES
+   Paleta escolhida para transmitir uma identidade vintage:
+   - Navy (#1e3a6e):   cor principal — botoes, links, destaques
+   - Creme (#f7f4ef):  fundo do conteudo principal — ar artesanal
+   - Dourado (#c9a84c): detalhes — subtitulo do banner
+   - Footer (#1a1a2e): fundo do rodape — contraste escuro
+   ============================================================= */
+
+/* (estilos de cores serao adicionados aqui) */
+
+
+/* =============================================================
+   3. COMPONENTES
+   Elementos visuais reutilizaveis em todas as paginas:
+   - .preco: estilo para o preco dos produtos
+   - .box:hover: efeito ao passar o rato nos cards
+   ============================================================= */
+
+/* (estilos de componentes serao adicionados aqui) */
+
+
+/* =============================================================
+   4. SIDEBAR E ACCORDION
+   Estilo da barra lateral da pagina Colecao.
+   O accordion usa o elemento HTML5 nativo <details>/<summary>
+   — funciona sem JavaScript, apenas com HTML e CSS.
+   ============================================================= */
+
+/* (estilos da sidebar serao adicionados aqui) */
+
+
+/* =============================================================
+   5. COLECAO — FUNCIONALIDADES AVANCADAS (CSS-only)
+   Esta seccao usa uma tecnica chamada "radio button hack":
+   - Inputs do tipo radio ficam invisiveis mas controlam o CSS
+   - O simbolo ~ (sibling combinator) seleciona elementos irmaos
+   - Permite trocar imagens de cor e filtrar produtos SEM JavaScript
+   ============================================================= */
+
+/* (estilos da colecao serao adicionados aqui) */

@@ -15,9 +15,11 @@
 8. [Elementos HTML usados](#8-elementos-html-usados)
 9. [Efeitos hover](#9-efeitos-hover)
 10. [Funcionalidade avancada: seletor de cor](#10-funcionalidade-avancada-seletor-de-cor)
-11. [Accordion da sidebar](#11-accordion-da-sidebar)
-12. [Requisitos cumpridos](#12-requisitos-cumpridos)
-13. [Como estudar este projeto](#13-como-estudar-este-projeto)
+11. [Galeria de vistas (produto 1)](#11-galeria-de-vistas-produto-1)
+12. [Filtros CSS-only](#12-filtros-css-only)
+13. [Accordion da sidebar](#13-accordion-da-sidebar)
+14. [Requisitos cumpridos](#14-requisitos-cumpridos)
+15. [Como estudar este projeto](#15-como-estudar-este-projeto)
 
 ---
 
@@ -82,18 +84,20 @@ html5up-dopetrope3/
 ## 4. Paginas do site
 
 ### index.html — Home
-- Logo + navegacao no header
-- Banner hero com slogan
+- Logo + navegacao no header (fundo branco, borda navy)
+- Banner hero com slogan em italico e subtitulo dourado
 - Secao intro com 3 colunas (icones + texto)
 - Grelha de 6 produtos em destaque
 - Secao de novidades com 2 artigos
-- Footer com 3 colunas
+- Footer com 3 colunas (fundo azul escuro)
 
 ### colecao.html — Colecao
+- Radio inputs de filtro ANTES do container (para CSS ~ funcionar)
 - Layout 2 colunas: produtos (8/12) + sidebar (4/12)
-- 8 produtos organizados em 2 colecoes (OI + PV)
-- Seletor de cor CSS-only (radio button hack)
-- Sidebar com accordion HTML5 nativo
+- 8 produtos em 2 colecoes (OI + PV) com classes de categoria
+- Produto 1: galeria de 3 vistas (frente/lateral/costas) + seletor de cor
+- Produtos 2-8: seletor de cor CSS-only (radio button hack)
+- Sidebar com botoes de filtro + accordion HTML5 nativo
 
 ### sobre.html — Sobre
 - Layout sem sidebar (largura total)
@@ -114,17 +118,25 @@ Adicionado no `<head>` de todas as paginas:
             &family=Josefin+Sans:...&display=swap" rel="stylesheet" />
 ```
 
-Aplicado no `custom.css` (seccao 1):
+Aplicado no `custom.css` (seccao 1 — TIPOGRAFIA):
 ```css
+/* Titulos: Cormorant Garamond (serif elegante) */
 h1, h2, h3, h4, h5, h6 {
     font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 600;
 }
-body, p, li, input, textarea {
-    font-family: 'Josefin Sans', sans-serif;
+
+/* Corpo de texto: Josefin Sans (geometrica, moderna) */
+body, input, textarea, select {
+    font-family: 'Josefin Sans', 'Source Sans Pro', sans-serif !important;
+    font-size: 13.5pt;
+    line-height: 1.8em;
 }
-#nav a {
+
+/* Menu: uppercase com espacamento entre letras */
+#nav > ul > li > a {
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.12em;
 }
 ```
 
@@ -138,18 +150,20 @@ body, p, li, input, textarea {
 
 | Nome | Hexadecimal | Uso |
 |------|-------------|-----|
-| Navy | `#1e3a6e` | Header, botoes, links, preco |
-| Navy claro | `#2a4d8f` | Hover de botoes e links |
+| Navy | `#1e3a6e` | Borda header, nav ativo, links, preco |
+| Navy hover | `#2a4d8f` | Hover de botoes e links |
+| Navy escuro | `#0d1b3e` | Fundo do banner hero |
 | Creme | `#f7f4ef` | Fundo do #main |
-| Dourado | `#c9a84c` | Subtitulo do banner, detalhe |
+| Dourado | `#c9a84c` | Subtitulo do banner, footer h2 |
 | Footer | `#1a1a2e` | Fundo do rodape |
-| Texto | `#252122` | Cor base do texto |
+| Texto | `#5d5d5d` | Cor base do texto |
 
-Alteracoes feitas no `custom.css` (seccao 2):
+Alteracoes feitas no `custom.css` (seccao 3-8):
 ```css
-#header { background-color: #1e3a6e; }   /* era vermelho no template */
-#main   { background-color: #f7f4ef; }   /* era cinza claro */
-#footer { background-color: #1a1a2e; }   /* era claro no template */
+#header { border-bottom: solid 2px #1e3a6e; }  /* borda navy, fundo branco */
+#banner { background-color: #0d1b3e; }          /* hero navy escuro */
+#main   { background-color: #f7f4ef; }          /* creme */
+#footer { background: #1a1a2e; }                /* azul muito escuro */
 ```
 
 ---
@@ -203,7 +217,9 @@ O template usa um sistema de grid de 12 colunas baseado em Flexbox.
 | `<input type="email">` | contactos.html | Campo de email (com validacao) |
 | `<textarea>` | contactos.html | Caixa de texto multi-linha |
 | `<input type="submit">` | contactos.html | Botao de envio |
-| `<label for="">` | contactos.html | Etiqueta ligada ao campo |
+| `<input type="reset">` | contactos.html | Botao de limpar |
+| `<label for="">` | colecao.html, contactos.html | Etiqueta ligada ao campo |
+| `<input type="radio">` | colecao.html | Seletor de cor e filtros (CSS-only) |
 | `<ul>, <li>` | Todas as paginas | Listas nao ordenadas |
 | `<strong>` | sobre.html | Texto com importancia semantica |
 | `<details>, <summary>` | colecao.html | Accordion HTML5 nativo |
@@ -212,7 +228,7 @@ O template usa um sistema de grid de 12 colunas baseado em Flexbox.
 
 ## 9. Efeitos hover
 
-Adicionados no `custom.css` (seccao 3):
+Adicionados no `custom.css` (seccao 10 — HOVER):
 
 **Hover nos cards de produto:**
 ```css
@@ -228,21 +244,22 @@ Adicionados no `custom.css` (seccao 3):
 **Hover nos botoes:**
 ```css
 .button:hover {
-    background-color: #2a4d8f;  /* navy mais claro */
+    background: #2a4d8f !important;  /* navy mais claro */
 }
 ```
 
 **Hover nos links do menu:**
 ```css
-#nav > ul > li > a:hover {
-    background-color: #2a4d8f;
+#nav > ul > li:hover > a {
+    background: #f0ede6;  /* bege quente */
 }
 ```
 
 **Hover nas bolinhas de cor:**
 ```css
 .cor-dot:hover {
-    transform: scale(1.2);  /* bolinha cresce */
+    opacity: 0.82;
+    transform: scale(1.1);  /* bolinha cresce */
 }
 ```
 
@@ -265,12 +282,15 @@ sem usar JavaScript — apenas HTML e CSS.
 - `name="cor-p1"` = agrupa os 3 (p1 = produto 1)
 - `class="cor-r"` = vamos esconder com CSS (`display:none`)
 
-**PASSO 2 — HTML: 3 imagens sobrepostas**
+**PASSO 2 — HTML: wrapper + 3 imagens sobrepostas**
 ```html
-<div class="img-wrapper">
-    <img class="img-azul" src="...azul.png" alt="..." />
-    <img class="img-verde" src="...verde.png" alt="..." />
-    <img class="img-rosa"  src="...rosa.png" alt="..." />
+<div class="produto-slider">
+    <div class="img-wrapper">
+        <img class="img-azul" src="...azul.png" alt="..." />
+        <img class="img-verde" src="...verde.png" alt="..." />
+        <img class="img-rosa"  src="...rosa.png"  alt="..." />
+    </div>
+    <div class="cor-dots">...</div>
 </div>
 ```
 
@@ -289,28 +309,89 @@ sem usar JavaScript — apenas HTML e CSS.
 /* Esconder os radios */
 .cor-r { display: none; }
 
-/* As 3 imagens ficam sobrepostas */
-.img-wrapper img { position: absolute; inset: 0; opacity: 0; }
-.img-azul { opacity: 1; }  /* azul visivel por omissao */
+/* Estado inicial: azul visivel, verde e rosa ocultos */
+.img-azul  { opacity: 1; }
+.img-verde { opacity: 0; }
+.img-rosa  { opacity: 0; }
 
 /* Quando o verde for selecionado: */
-#p1-verde:checked ~ .img-wrapper .img-verde { opacity: 1; }
-#p1-verde:checked ~ .img-wrapper .img-azul  { opacity: 0; }
+#p1-verde:checked ~ .produto-slider .img-verde { opacity: 1; }
+#p1-verde:checked ~ .produto-slider .img-azul  { opacity: 0; }
 ```
 
 **O operador ~** (sibling combinator) = "seleciona o elemento que e irmao e vem depois"  
-**REGRA:** os radio inputs tem de estar ANTES do .img-wrapper no HTML.
+**REGRA:** os radio inputs tem de estar ANTES do .produto-slider no HTML.
+
+**Porque nao usar JavaScript?**  
+E um exercicio de HTML/CSS puro. Demonstra que CSS consegue interatividade
+sem precisar de programacao JavaScript.
 
 ---
 
-## 11. Accordion da sidebar
+## 11. Galeria de vistas (produto 1)
 
-Na sidebar da colecao, usamos `<details>` e `<summary>` — elementos HTML5 nativos:
+O produto 1 (Camisola ML s/ Capuz) tem uma galeria adicional com 3 vistas:
+frente, lateral e costas. Funciona com a mesma tecnica de radio hack.
 
 ```html
-<details open>               <!-- "open" = comeca aberto -->
-    <summary>Outono/Inverno</summary>
-    <ul>
+<!-- Radios de vista (ANTES do .produto-slider) -->
+<input type="radio" name="vista-p1" id="p1-v1" class="vista-r" checked>
+<input type="radio" name="vista-p1" id="p1-v2" class="vista-r">
+<input type="radio" name="vista-p1" id="p1-v3" class="vista-r">
+
+<!-- Setas: labels ligadas aos radios de vista -->
+<label for="p1-v2" class="seta-p1 seta-next sp1-v1-next">&#8250;</label>
+
+<!-- Slides sobrepostos -->
+<div class="slide-p1 sp1-v1">...</div>
+<div class="slide-p1 sp1-v2">...</div>
+<div class="slide-p1 sp1-v3">...</div>
+```
+
+CSS que controla qual slide esta visivel:
+```css
+.slide-p1 { position: absolute; inset: 0; display: none; }
+#p1-v1:checked ~ .produto-slider .sp1-v1 { display: block; }
+#p1-v2:checked ~ .produto-slider .sp1-v2 { display: block; }
+```
+
+---
+
+## 12. Filtros CSS-only
+
+Na colecao, os botoes de filtro na sidebar escondem/mostram produtos
+sem JavaScript. Radio inputs ficam ANTES do `.container` em `#main`.
+
+```html
+<section id="main">
+    <!-- Radios ANTES do container -->
+    <input type="radio" name="filtro" id="f-todos" class="filtro-r" checked>
+    <input type="radio" name="filtro" id="f-oi"    class="filtro-r">
+    ...
+    <div class="container">
+        ...
+        <div class="col-6 col-12-small produto cat-oi cat-homem">
+```
+
+CSS que filtra:
+```css
+.filtro-r { display: none; }
+/* :not(.cat-oi) = produtos que NAO sao da categoria OI */
+#f-oi:checked ~ .container .produto:not(.cat-oi) { display: none; }
+```
+
+Os botoes de filtro sao labels ligadas aos radios por `for/id`.
+
+---
+
+## 13. Accordion da sidebar
+
+Na sidebar da colecao, usamos `<details>` e `<summary>` com classes proprias:
+
+```html
+<details class="filter-group" open>
+    <summary class="filter-title">Outono/Inverno</summary>
+    <ul class="filter-list">
         <li>Camisola ML s/ Capuz</li>
         ...
     </ul>
@@ -320,12 +401,16 @@ Na sidebar da colecao, usamos `<details>` e `<summary>` — elementos HTML5 nati
 - Clicar no `<summary>` expande/colapsa automaticamente
 - Sem JavaScript — o browser faz tudo
 - `open` = atributo que indica que comeca expandido
+- CSS adiciona seta ▾ que roda ao abrir/fechar
 
-Estilizado no `custom.css` (seccao 4).
+```css
+.filter-title::after { content: '▾'; }
+.filter-group[open] .filter-title::after { transform: rotate(180deg); }
+```
 
 ---
 
-## 12. Requisitos cumpridos
+## 14. Requisitos cumpridos
 
 | Requisito | Cumprido | Onde |
 |-----------|----------|------|
@@ -334,22 +419,23 @@ Estilizado no `custom.css` (seccao 4).
 | Estrutura multipagina com navegacao | Sim | 4 paginas ligadas |
 | Flexbox no menu e layout | Sim | nav, grid de colunas |
 | Conteudos proprios (texto + imagens) | Sim | Todas as paginas |
-| Alteracao de cores | Sim | custom.css seccao 2 |
+| Alteracao de cores | Sim | custom.css seccoes 3-8 |
 | Tipografia definida | Sim | custom.css seccao 1 |
 | Elementos HTML variados | Sim | Ver tabela secao 8 |
-| Hover effects | Sim | custom.css seccao 3 |
+| Hover effects | Sim | custom.css seccao 10 |
 | Colunas (multi-coluna) | Sim | col-4, col-6, col-8 |
 | Sem Bootstrap/Tailwind | Sim | CSS puro |
+| Interatividade HTML/CSS | Sim | seletor de cor, filtros, accordion |
 
 ---
 
-## 13. Como estudar este projeto
+## 15. Como estudar este projeto
 
 **Para perceber o que foi alterado:**  
-Abre `assets/css/custom.css` — esta tudo comentado e dividido em 5 seccoes.
+Abre `assets/css/custom.css` — esta tudo comentado e dividido em 14 seccoes.
 
 **Para perceber a ordem de construcao:**  
-Vê o historico do git:
+Ve o historico do git:
 ```
 git log --oneline
 ```
@@ -361,6 +447,8 @@ git log --oneline
 - Commits 18-21: componentes CSS e outras paginas
 - Commits 22-26: colecao.html estatica
 - Commits 27-28: seletor de cor (a parte avancada)
+- Commit 29: apresentacao.md
+- Commit 30: correcoes visuais finais
 
 **Para a apresentacao, pratica estas perguntas:**
 - "O que e o main.css e o custom.css?"
@@ -369,6 +457,13 @@ git log --oneline
 - "Como funciona o hover nos cards?"
 - "O que faz o `<details>/<summary>`?"
 - "Como troca a imagem ao clicar na bolinha?" (a pergunta dificil)
+- "Porque os radio inputs estao antes do .container em #main?"
+- "O que e o operador ~ em CSS?"
+
+**Resposta para a pergunta sobre os 2 ficheiros CSS:**  
+`main.css` = template original intacto (para mostrar que respeitas o trabalho original).  
+`custom.css` = tudo o que fizeste tu (para a stora ver claramente o que fizeste).  
+Se pusesses tudo junto no main.css, era impossivel distinguir o que era original e o que tu fizeste.
 
 ---
 

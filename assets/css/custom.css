@@ -93,7 +93,38 @@ body, p, li, input, textarea, select {
 	color: #ffffff;
 }
 
-/* --- 2b. COR DOS BOTOES --- */
+/* --- 2b. FUNDO DO CONTEUDO PRINCIPAL --- */
+/* O template usa cinza claro (#f7f7f7) no fundo do #main.
+   Nos usamos um creme quente (#f7f4ef) — a diferenca e subtil mas
+   da um ar mais artesanal e acolhedor, alinhado com a estetica da marca. */
+
+#main {
+	background-color: #f7f4ef;  /* creme quente */
+}
+
+/* Cor do texto principal — quase preto mas nao totalmente (mais suave) */
+body {
+	color: #252122;
+}
+
+/* Links no conteudo — navy em vez do vermelho do template */
+#main a {
+	color: #1e3a6e;
+}
+
+#main a:hover {
+	color: #2a4d8f;
+}
+
+/* --- 2c. SUBTITULO DO BANNER (pagina Home) --- */
+/* O banner e a grande area com o titulo principal na Home.
+   O subtitulo fica em dourado para criar hierarquia visual. */
+
+#banner header p {
+	color: #c9a84c;  /* dourado — detalhe elegante */
+}
+
+/* --- 2d. COR DOS BOTOES --- */
 /* Botoes principais (class="button") */
 .button {
 	background-color: #1e3a6e !important;

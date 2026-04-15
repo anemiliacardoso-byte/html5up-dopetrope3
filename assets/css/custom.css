@@ -155,7 +155,12 @@ body {
 }
 
 /* --- 2f. COR DOS BOTOES --- */
-/* Botoes principais (class="button") */
+/* O template usa vermelho nos botoes. Substituimos por navy.
+   Existem dois tipos de botao no template:
+   - .button      → botao solido (fundo navy, texto branco)
+   - .button.alt  → botao de contorno (fundo transparente, borda e texto navy)
+   O !important e necessario para ter prioridade sobre as regras do template. */
+
 .button {
 	background-color: #1e3a6e !important;
 	border-color: #1e3a6e !important;
@@ -163,11 +168,11 @@ body {
 }
 
 .button:hover {
-	background-color: #2a4d8f !important;
+	background-color: #2a4d8f !important;  /* navy mais claro ao hover */
 	border-color: #2a4d8f !important;
 }
 
-/* Botoes alternativos (class="button alt") */
+/* Botao alternativo: contorno sem preenchimento */
 .button.alt {
 	background-color: transparent !important;
 	border-color: #1e3a6e !important;
@@ -175,7 +180,7 @@ body {
 }
 
 .button.alt:hover {
-	background-color: #1e3a6e !important;
+	background-color: #1e3a6e !important;  /* ao hover preenche de navy */
 	color: #ffffff !important;
 }
 

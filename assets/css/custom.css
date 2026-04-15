@@ -316,4 +316,151 @@ body {
    - Permite trocar imagens de cor e filtrar produtos SEM JavaScript
    ============================================================= */
 
-/* (estilos da colecao serao adicionados aqui) */
+/* --- 5a. ESCONDER OS RADIO INPUTS --- */
+/* Os radio inputs existem no HTML mas NAO devem aparecer visualmente */
+.cor-r {
+	display: none;  /* completamente invisiveis e nao ocupam espaco */
+}
+
+/* --- 5b. CONTENTOR DAS IMAGENS SOBREPOSTAS --- */
+/* .img-wrapper funciona como uma "moldura" quadrada */
+/* As 3 imagens ficam sobrepostas dentro desta moldura */
+.img-wrapper {
+	position: relative;     /* necessario para os filhos absolute funcionarem */
+	aspect-ratio: 1 / 1;   /* a largura e igual a altura (quadrado) */
+	overflow: hidden;       /* esconde o que sair fora da moldura */
+	background: #f8f7f4;    /* fundo creme subtil enquanto as imagens carregam */
+	border-radius: 4px;     /* cantos ligeiramente arredondados */
+	margin-bottom: 0.5em;
+}
+
+/* Cada imagem dentro do wrapper fica sobreposta */
+.img-wrapper img {
+	position: absolute;     /* sai do fluxo normal, fica em cima das outras */
+	inset: 0;               /* equivale a top:0; right:0; bottom:0; left:0 */
+	width: 100%;
+	height: 100%;
+	object-fit: contain;    /* imagem fica inteira, sem cortes, centrada */
+	opacity: 0;             /* todas invisiveis por omissao */
+	transition: opacity 0.3s ease;  /* animacao suave ao trocar de cor */
+}
+
+/* Por omissao, a imagem azul e a visivel */
+.img-azul { opacity: 1; }
+
+/* --- 5c. TROCA DE IMAGEM POR COR (sibling combinator ~) --- */
+/* Quando um radio verde for selecionado (checked):
+   - a imagem verde fica visivel (opacity:1)
+   - a imagem azul fica invisivel (opacity:0)
+   O "~" seleciona o .img-wrapper que e IRMAO do radio no HTML */
+
+/* PRODUTO 1 */
+#p1-verde:checked ~ .img-wrapper .img-verde { opacity: 1; }
+#p1-verde:checked ~ .img-wrapper .img-azul  { opacity: 0; }
+#p1-rosa:checked  ~ .img-wrapper .img-rosa  { opacity: 1; }
+#p1-rosa:checked  ~ .img-wrapper .img-azul  { opacity: 0; }
+
+/* PRODUTO 2 */
+#p2-verde:checked ~ .img-wrapper .img-verde { opacity: 1; }
+#p2-verde:checked ~ .img-wrapper .img-azul  { opacity: 0; }
+#p2-rosa:checked  ~ .img-wrapper .img-rosa  { opacity: 1; }
+#p2-rosa:checked  ~ .img-wrapper .img-azul  { opacity: 0; }
+
+/* PRODUTO 3 */
+#p3-verde:checked ~ .img-wrapper .img-verde { opacity: 1; }
+#p3-verde:checked ~ .img-wrapper .img-azul  { opacity: 0; }
+#p3-rosa:checked  ~ .img-wrapper .img-rosa  { opacity: 1; }
+#p3-rosa:checked  ~ .img-wrapper .img-azul  { opacity: 0; }
+
+/* PRODUTO 4 */
+#p4-verde:checked ~ .img-wrapper .img-verde { opacity: 1; }
+#p4-verde:checked ~ .img-wrapper .img-azul  { opacity: 0; }
+#p4-rosa:checked  ~ .img-wrapper .img-rosa  { opacity: 1; }
+#p4-rosa:checked  ~ .img-wrapper .img-azul  { opacity: 0; }
+
+/* PRODUTO 5 */
+#p5-verde:checked ~ .img-wrapper .img-verde { opacity: 1; }
+#p5-verde:checked ~ .img-wrapper .img-azul  { opacity: 0; }
+#p5-rosa:checked  ~ .img-wrapper .img-rosa  { opacity: 1; }
+#p5-rosa:checked  ~ .img-wrapper .img-azul  { opacity: 0; }
+
+/* PRODUTO 6 */
+#p6-verde:checked ~ .img-wrapper .img-verde { opacity: 1; }
+#p6-verde:checked ~ .img-wrapper .img-azul  { opacity: 0; }
+#p6-rosa:checked  ~ .img-wrapper .img-rosa  { opacity: 1; }
+#p6-rosa:checked  ~ .img-wrapper .img-azul  { opacity: 0; }
+
+/* PRODUTO 7 */
+#p7-verde:checked ~ .img-wrapper .img-verde { opacity: 1; }
+#p7-verde:checked ~ .img-wrapper .img-azul  { opacity: 0; }
+#p7-rosa:checked  ~ .img-wrapper .img-rosa  { opacity: 1; }
+#p7-rosa:checked  ~ .img-wrapper .img-azul  { opacity: 0; }
+
+/* PRODUTO 8 */
+#p8-verde:checked ~ .img-wrapper .img-verde { opacity: 1; }
+#p8-verde:checked ~ .img-wrapper .img-azul  { opacity: 0; }
+#p8-rosa:checked  ~ .img-wrapper .img-rosa  { opacity: 1; }
+#p8-rosa:checked  ~ .img-wrapper .img-azul  { opacity: 0; }
+
+/* --- 5d. BOLINHAS DE COR (.cor-dots) --- */
+/* As bolinhas sao labels estilizadas como circulos coloridos */
+.cor-dots {
+	display: flex;          /* coloca as bolinhas em linha */
+	gap: 0.5em;             /* espaco entre bolinhas */
+	margin-bottom: 0.75em;
+	padding: 0 0.25em;
+}
+
+/* Estilo base de cada bolinha */
+.cor-dot {
+	display: inline-block;
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;                 /* circulo perfeito */
+	border: 2px solid rgba(0,0,0,0.15); /* borda subtil */
+	cursor: pointer;                    /* cursor de mao (clicavel) */
+	transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.cor-dot:hover {
+	transform: scale(1.2);              /* bolinha cresce ligeiramente ao hover */
+	border-color: rgba(0,0,0,0.4);
+}
+
+/* Cores das bolinhas */
+.cdot-azul  { background-color: #1e3a6e; }  /* navy */
+.cdot-verde { background-color: #2d7a4f; }  /* verde escuro */
+.cdot-rosa  { background-color: #d4688a; }  /* rosa */
+
+/* Bolinha ativa (radio checked): borda destacada */
+#p1-azul:checked  ~ .cor-dots .cdot-azul,
+#p1-verde:checked ~ .cor-dots .cdot-verde,
+#p1-rosa:checked  ~ .cor-dots .cdot-rosa  { border-color: #1e3a6e; border-width: 3px; }
+
+#p2-azul:checked  ~ .cor-dots .cdot-azul,
+#p2-verde:checked ~ .cor-dots .cdot-verde,
+#p2-rosa:checked  ~ .cor-dots .cdot-rosa  { border-color: #1e3a6e; border-width: 3px; }
+
+#p3-azul:checked  ~ .cor-dots .cdot-azul,
+#p3-verde:checked ~ .cor-dots .cdot-verde,
+#p3-rosa:checked  ~ .cor-dots .cdot-rosa  { border-color: #1e3a6e; border-width: 3px; }
+
+#p4-azul:checked  ~ .cor-dots .cdot-azul,
+#p4-verde:checked ~ .cor-dots .cdot-verde,
+#p4-rosa:checked  ~ .cor-dots .cdot-rosa  { border-color: #1e3a6e; border-width: 3px; }
+
+#p5-azul:checked  ~ .cor-dots .cdot-azul,
+#p5-verde:checked ~ .cor-dots .cdot-verde,
+#p5-rosa:checked  ~ .cor-dots .cdot-rosa  { border-color: #1e3a6e; border-width: 3px; }
+
+#p6-azul:checked  ~ .cor-dots .cdot-azul,
+#p6-verde:checked ~ .cor-dots .cdot-verde,
+#p6-rosa:checked  ~ .cor-dots .cdot-rosa  { border-color: #1e3a6e; border-width: 3px; }
+
+#p7-azul:checked  ~ .cor-dots .cdot-azul,
+#p7-verde:checked ~ .cor-dots .cdot-verde,
+#p7-rosa:checked  ~ .cor-dots .cdot-rosa  { border-color: #1e3a6e; border-width: 3px; }
+
+#p8-azul:checked  ~ .cor-dots .cdot-azul,
+#p8-verde:checked ~ .cor-dots .cdot-verde,
+#p8-rosa:checked  ~ .cor-dots .cdot-rosa  { border-color: #1e3a6e; border-width: 3px; }

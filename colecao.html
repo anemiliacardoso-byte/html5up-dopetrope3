@@ -177,11 +177,46 @@
 
 						</div>
 
-						<!-- Coluna lateral: filtros (4/12 da largura) -->
+						<!-- ====================================================
+						     COLUNA LATERAL: sidebar de filtros (4/12)
+						     ==================================================== -->
 						<div class="col-4 col-12-medium">
 
-							<!-- Sidebar de filtros sera adicionada aqui -->
-							<p>Sidebar a adicionar...</p>
+							<!-- Contentor da sidebar -->
+							<div class="filtros-sidebar">
+
+								<h3>Filtrar por</h3>
+
+								<!-- ACCORDION COM <details> E <summary> -->
+								<!-- <details> e um elemento HTML5 nativo que funciona como accordion -->
+								<!-- Ao clicar no <summary>, o conteudo dentro de <details> expande/colapsa -->
+								<!-- Nao precisa de JavaScript — funciona apenas com HTML! -->
+
+								<!-- Secao OI — aberta por default (atributo "open") -->
+								<details open>
+									<!-- <summary> e o titulo clicavel do accordion -->
+									<summary>Outono / Inverno</summary>
+									<!-- Este conteudo expande e colapsa ao clicar no summary -->
+									<ul>
+										<li>Camisola ML s/ Capuz</li>
+										<li>Camisola ML c/ Capuz</li>
+										<li>Calcas Fato de Treino</li>
+									</ul>
+								</details>
+
+								<!-- Secao PV — fechada por default (sem atributo "open") -->
+								<details>
+									<summary>Primavera / Verao</summary>
+									<ul>
+										<li>Camisola Masc. MC</li>
+										<li>Camisola Fem. MC</li>
+										<li>Tote Bag</li>
+										<li>Bone</li>
+										<li>Calcoes</li>
+									</ul>
+								</details>
+
+							</div><!-- fim .filtros-sidebar -->
 
 						</div>
 

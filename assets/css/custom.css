@@ -232,7 +232,80 @@ body {
    — funciona sem JavaScript, apenas com HTML e CSS.
    ============================================================= */
 
-/* (estilos da sidebar serao adicionados aqui) */
+/* --- 4a. CONTENTOR DA SIDEBAR --- */
+
+.filtros-sidebar {
+	background-color: #ffffff;      /* fundo branco */
+	border: 1px solid #e8e4dd;      /* borda creme subtil */
+	border-radius: 6px;             /* cantos arredondados */
+	padding: 1.5em;                 /* espaco interior */
+	position: sticky;               /* fica "presa" ao fazer scroll */
+	top: 1em;                       /* distancia ao topo da janela quando sticky */
+}
+
+/* Titulo da sidebar */
+.filtros-sidebar h3 {
+	font-family: 'Josefin Sans', sans-serif;
+	font-size: 0.75em;
+	font-weight: 700;
+	letter-spacing: 0.15em;
+	text-transform: uppercase;
+	color: #888888;                 /* cinza — subtil, nao competindo com os titulos */
+	margin-bottom: 1em;
+	padding-bottom: 0.5em;
+	border-bottom: 1px solid #e8e4dd;
+}
+
+/* --- 4b. ESTILOS DO ACCORDION <details>/<summary> --- */
+
+/* Cada bloco accordion */
+.filtros-sidebar details {
+	margin-bottom: 0.75em;
+	border-bottom: 1px solid #f0ece6;
+	padding-bottom: 0.75em;
+}
+
+/* O titulo clicavel */
+.filtros-sidebar summary {
+	font-family: 'Josefin Sans', sans-serif;
+	font-weight: 600;
+	font-size: 0.85em;
+	color: #1e3a6e;                 /* navy */
+	cursor: pointer;                /* cursor de mao ao passar — indica que e clicavel */
+	padding: 0.4em 0;
+	list-style: none;               /* remove o triangulo default do browser */
+}
+
+/* Remove o marcador em Firefox/Chrome */
+.filtros-sidebar summary::-webkit-details-marker { display: none; }
+
+/* Adiciona um "+" antes do titulo quando fechado, "-" quando aberto */
+.filtros-sidebar summary::before {
+	content: "+ ";
+	color: #c9a84c;                 /* dourado */
+}
+.filtros-sidebar details[open] summary::before {
+	content: "- ";
+}
+
+/* Hover no summary */
+.filtros-sidebar summary:hover {
+	color: #2a4d8f;
+}
+
+/* Lista dentro do accordion */
+.filtros-sidebar ul {
+	list-style: none;
+	padding: 0.5em 0 0 0.5em;
+	margin: 0;
+}
+
+.filtros-sidebar ul li {
+	font-size: 0.82em;
+	color: #555555;
+	padding: 0.2em 0;
+	font-family: 'Josefin Sans', sans-serif;
+}
 
 
 /* =============================================================

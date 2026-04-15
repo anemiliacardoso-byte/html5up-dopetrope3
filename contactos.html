@@ -45,12 +45,84 @@
 
 					<article class="box post">
 						<header>
-							<!-- h2: titulo da pagina -->
 							<h2>Fala Connosco</h2>
-							<p>Conteudo a preencher</p>
+							<p>Temos todo o gosto em responder as tuas questoes</p>
 						</header>
-						<!-- Formulario e informacoes de contacto virao aqui -->
-						<p>Formulario e informacoes a adicionar...</p>
+
+						<p>Para encomendas, duvidas sobre produtos ou tamanhos, entra em contacto
+						atraves do formulario abaixo ou por email. Respondemos em 24 horas uteis.</p>
+
+						<!-- FORMULARIO DE CONTACTO -->
+						<section>
+							<header><h3>Envia-nos uma mensagem</h3></header>
+
+							<!-- method="post": dados enviados de forma segura (nao aparecem no URL) -->
+							<!-- action="#": sem backend — em producao seria o URL do servidor -->
+							<form method="post" action="#">
+								<div class="row gtr-50">
+
+									<!-- col-6: meia largura | col-12-small: largura total em telemovel -->
+									<div class="col-6 col-12-small">
+										<!-- label for="nome" liga visualmente ao input id="nome" -->
+										<label for="nome">Nome</label>
+										<!-- type="text": campo de texto simples -->
+										<input type="text" name="nome" id="nome" placeholder="O teu nome" />
+									</div>
+
+									<div class="col-6 col-12-small">
+										<label for="email">Email</label>
+										<!-- type="email": o browser valida automaticamente o formato -->
+										<input type="email" name="email" id="email" placeholder="O teu email" />
+									</div>
+
+									<div class="col-12">
+										<label for="assunto">Assunto</label>
+										<input type="text" name="assunto" id="assunto" placeholder="Assunto" />
+									</div>
+
+									<div class="col-12">
+										<label for="mensagem">Mensagem</label>
+										<!-- textarea: caixa de texto multi-linha | rows="6": altura inicial -->
+										<textarea name="mensagem" id="mensagem" rows="6" placeholder="A tua mensagem..."></textarea>
+									</div>
+
+									<div class="col-12">
+										<ul class="actions">
+											<!-- type="submit": envia o formulario -->
+											<li><input type="submit" value="Enviar Mensagem" class="button" /></li>
+											<!-- type="reset": limpa todos os campos -->
+											<li><input type="reset" value="Limpar" class="button alt" /></li>
+										</ul>
+									</div>
+
+								</div>
+							</form>
+						</section>
+
+						<!-- INFORMACOES DE CONTACTO -->
+						<section>
+							<header><h3>Informacoes de Contacto</h3></header>
+							<div class="row">
+								<div class="col-6 col-12-small">
+									<p>
+										<strong>Morada</strong><br />
+										<!-- <br /> = quebra de linha dentro de um paragrafo -->
+										Rua do Estilo, 42<br />
+										4900-000 Viana do Castelo<br />
+										Portugal
+									</p>
+								</div>
+								<div class="col-6 col-12-small">
+									<p>
+										<strong>Email</strong><br />
+										<a href="mailto:geral@accamisolas.pt">geral@accamisolas.pt</a><br /><br />
+										<strong>Telefone</strong><br />
+										+351 258 000 000
+									</p>
+								</div>
+							</div>
+						</section>
+
 					</article>
 
 				</div>

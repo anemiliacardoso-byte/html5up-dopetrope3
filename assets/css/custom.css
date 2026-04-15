@@ -28,7 +28,33 @@
    As fontes sao importadas via Google Fonts no <head> do HTML.
    ============================================================= */
 
-/* (estilos de tipografia serao adicionados aqui) */
+/* Todos os titulos usam Cormorant Garamond */
+/* O "!important" garante que a nossa fonte tem prioridade sobre o template */
+h1, h2, h3, h4, h5, h6 {
+	font-family: 'Cormorant Garamond', Georgia, serif;
+	/* Georgia e a fonte de "fallback": se o Google Fonts falhar, usa Georgia */
+}
+
+/* Logo no header (o nome da marca no topo da pagina) */
+#header h1 a {
+	font-family: 'Cormorant Garamond', Georgia, serif;
+	font-weight: 700;  /* bold */
+	letter-spacing: 0.05em;  /* espacamento entre letras — ar mais elegante */
+}
+
+/* Menu de navegacao — usa Josefin Sans em maiusculas */
+#nav a {
+	font-family: 'Josefin Sans', sans-serif;
+	font-weight: 600;
+	letter-spacing: 0.08em;  /* mais espacamento nas maiusculas — mais legivel */
+	text-transform: uppercase;  /* TRANSFORMA EM MAIUSCULAS automaticamente */
+}
+
+/* Corpo de texto — Josefin Sans em peso normal */
+body, p, li, input, textarea, select {
+	font-family: 'Josefin Sans', sans-serif;
+	font-weight: 400;
+}
 
 
 /* =============================================================
